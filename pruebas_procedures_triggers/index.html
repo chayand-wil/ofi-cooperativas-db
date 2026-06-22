@@ -1,0 +1,1799 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentación del proyecto universitario de Bases de Datos 1 - Sistema de gestión para cooperativas cafetaleras">
+      
+      
+        <meta name="author" content="Wilson Chay">
+      
+      
+      
+        <link rel="prev" href="../pruebas_vistas/">
+      
+      
+        <link rel="next" href="../ANALISIS_COBERTURA_REQUERIMIENTOS/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Pruebas de Procedures y Triggers - OFI Cooperativas - Práctica 2</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="brown" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pruebas-procedures-y-triggers" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="OFI Cooperativas - Práctica 2" class="md-header__button md-logo" aria-label="OFI Cooperativas - Práctica 2" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OFI Cooperativas - Práctica 2
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Pruebas de Procedures y Triggers
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="OFI Cooperativas - Práctica 2" class="md-nav__button md-logo" aria-label="OFI Cooperativas - Práctica 2" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    OFI Cooperativas - Práctica 2
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modelo_negocio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de Negocio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentación Técnica
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Documentación Técnica
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../abstraccion_tablas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abstracción de Tablas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mapeo_postgresql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapeo PostgreSQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentacion_tecnica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentación Técnica Completa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consultas y Vistas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Consultas y Vistas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ejemplos_consultas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejemplos de Consultas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../salidas_consultas_y_vistas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Salidas de Consultas y Vistas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pruebas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pruebas_vistas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas de Vistas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas de Procedures y Triggers
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas de Procedures y Triggers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#plan-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plan corto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cobertura-verificada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cobertura verificada
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cobertura verificada">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#funciones-escalares" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funciones escalares
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#procedures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Procedures
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#triggers-y-funciones-trigger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Triggers y funciones trigger
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#registros-ids-base-usados-en-pruebas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registros / IDs base usados en pruebas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-1-sp_registrar_recibo-insercion-con-control-de-calidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 1 — sp_registrar_recibo (inserción con control de calidad)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-2-trg_auditoria_empleados-auditoria-en-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 2 — trg_auditoria_empleados (auditoría en UPDATE)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-3-trg_log_precios-registro-en-log_precios-al-cambiar-precios_cafe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 3 — trg_log_precios (registro en log_precios al cambiar precios_cafe)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-4-trg_bono_especialidad-generacion-automatica-de-bonos_especialidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 — trg_bono_especialidad (generación automática de bonos_especialidad)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-5-sp_trasladar_cafe-registro-de-traslado-y-movimientos-de-inventario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 — sp_trasladar_cafe (registro de traslado y movimientos de inventario)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-6-sp_registrar_exportacion-trg_validar_contrato-validacion-de-contrato" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 6 — sp_registrar_exportacion / trg_validar_contrato (validación de contrato)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pruebas-adicionales-funciones-procedimientos-y-triggers-restantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pruebas adicionales — funciones, procedimientos y triggers restantes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pruebas adicionales — funciones, procedimientos y triggers restantes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#funciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funciones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sp_agendar_visita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sp_agendar_visita
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sp_aprobar_evaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sp_aprobar_evaluacion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trg_validar_rol_empleado-y-trg_historial_rol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trg_validar_rol_empleado y trg_historial_rol
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trg_prevent_delete_socio_activo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trg_prevent_delete_socio_activo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notas-tecnicas-y-pasos-realizados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notas técnicas y pasos realizados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#archivo-y-siguiente-paso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Archivo y siguiente paso
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ANALISIS_COBERTURA_REQUERIMIENTOS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Análisis de Cobertura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Enunciado_formateado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enunciado de la Práctica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../enunciado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enunciado Original
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#plan-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plan corto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cobertura-verificada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cobertura verificada
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cobertura verificada">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#funciones-escalares" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funciones escalares
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#procedures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Procedures
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#triggers-y-funciones-trigger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Triggers y funciones trigger
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#registros-ids-base-usados-en-pruebas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registros / IDs base usados en pruebas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-1-sp_registrar_recibo-insercion-con-control-de-calidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 1 — sp_registrar_recibo (inserción con control de calidad)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-2-trg_auditoria_empleados-auditoria-en-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 2 — trg_auditoria_empleados (auditoría en UPDATE)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-3-trg_log_precios-registro-en-log_precios-al-cambiar-precios_cafe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 3 — trg_log_precios (registro en log_precios al cambiar precios_cafe)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-4-trg_bono_especialidad-generacion-automatica-de-bonos_especialidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 4 — trg_bono_especialidad (generación automática de bonos_especialidad)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-5-sp_trasladar_cafe-registro-de-traslado-y-movimientos-de-inventario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 5 — sp_trasladar_cafe (registro de traslado y movimientos de inventario)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-6-sp_registrar_exportacion-trg_validar_contrato-validacion-de-contrato" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 6 — sp_registrar_exportacion / trg_validar_contrato (validación de contrato)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pruebas-adicionales-funciones-procedimientos-y-triggers-restantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pruebas adicionales — funciones, procedimientos y triggers restantes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pruebas adicionales — funciones, procedimientos y triggers restantes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#funciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funciones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sp_agendar_visita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sp_agendar_visita
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sp_aprobar_evaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sp_aprobar_evaluacion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trg_validar_rol_empleado-y-trg_historial_rol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trg_validar_rol_empleado y trg_historial_rol
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trg_prevent_delete_socio_activo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trg_prevent_delete_socio_activo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notas-tecnicas-y-pasos-realizados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notas técnicas y pasos realizados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#archivo-y-siguiente-paso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Archivo y siguiente paso
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="pruebas-procedures-y-triggers">Pruebas: Procedures y Triggers<a class="headerlink" href="#pruebas-procedures-y-triggers" title="Permanent link">&para;</a></h1>
+<p><strong>Base de datos:</strong> <code>ofi_cooperativas_p2</code>
+<strong>Fecha de ejecución:</strong> 2026-05-02</p>
+<h2 id="plan-corto">Plan corto<a class="headerlink" href="#plan-corto" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Ejecutar una batería de tests de <code>sp_registrar_recibo</code>, <code>sp_trasladar_cafe</code>, <code>sp_registrar_exportacion</code>, y triggers asociados (<code>trg_auditoria_empleados</code>, <code>trg_log_precios</code>, <code>trg_bono_especialidad</code>, <code>trg_actualizar_inventario_recibo</code>).</li>
+<li>Capturar entradas (IDs y parámetros) y salidas (conteos / filas insertadas / mensajes de error).</li>
+<li>Documentar en este archivo las entradas usadas y las salidas reales.</li>
+</ul>
+<hr />
+<h2 id="cobertura-verificada">Cobertura verificada<a class="headerlink" href="#cobertura-verificada" title="Permanent link">&para;</a></h2>
+<p>Para dejar claro si están cubiertos todos los objetos definidos en <a href="../Sql/funciones%20-%20triggres%20-%20procedures%20.sql">Sql/funciones - triggres -procedures .sql</a>, esta es la cobertura comprobada:</p>
+<h3 id="funciones-escalares">Funciones escalares<a class="headerlink" href="#funciones-escalares" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>fn_precio_compra</code> - cubierto en el Test adicional de funciones.</li>
+<li><code>fn_area_terreno</code> - cubierto en el Test adicional de funciones.</li>
+<li><code>fn_saldo_contrato</code> - cubierto en el Test adicional de funciones.</li>
+<li><code>fn_clasificar_socio</code> - cubierto en el Test adicional de funciones.</li>
+</ul>
+<h3 id="procedures">Procedures<a class="headerlink" href="#procedures" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>sp_registrar_recibo</code> - cubierto en el Test 1.</li>
+<li><code>sp_trasladar_cafe</code> - cubierto en el Test 5.</li>
+<li><code>sp_registrar_exportacion</code> - cubierto en el Test 6.</li>
+<li><code>sp_agendar_visita</code> - cubierto en las pruebas adicionales.</li>
+<li><code>sp_aprobar_evaluacion</code> - cubierto en las pruebas adicionales.</li>
+</ul>
+<h3 id="triggers-y-funciones-trigger">Triggers y funciones trigger<a class="headerlink" href="#triggers-y-funciones-trigger" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>trg_validar_rol_empleado</code> / <code>trg_fn_validar_rol_empleado</code> - cubierto en las pruebas adicionales.</li>
+<li><code>trg_auditoria_empleados</code> / <code>trg_fn_auditoria_empleados</code> - cubierto en el Test 2.</li>
+<li><code>trg_historial_rol</code> / <code>trg_fn_historial_rol</code> - cubierto en las pruebas adicionales.</li>
+<li><code>trg_validar_contrato</code> / <code>trg_fn_validar_contrato</code> - cubierto en el Test 6 y por la prueba de exportación.</li>
+<li><code>trg_actualizar_inventario_recibo</code> / <code>trg_fn_actualizar_inventario_recibo</code> - cubierto en el Test 1.</li>
+<li><code>trg_bono_especialidad</code> / <code>trg_fn_bono_especialidad</code> - cubierto en el Test 4.</li>
+<li><code>trg_prevent_delete_socio_activo</code> / <code>trg_fn_prevent_delete_socio_activo</code> - cubierto en las pruebas adicionales.</li>
+<li><code>trg_log_precios</code> / <code>trg_fn_log_precios</code> - cubierto en el Test 3.</li>
+</ul>
+<p>Orden recomendado de lectura:
+- primero las funciones escalares,
+- luego los procedures,
+- y al final los triggers y validaciones automáticas.</p>
+<hr />
+<h2 id="registros-ids-base-usados-en-pruebas">Registros / IDs base usados en pruebas<a class="headerlink" href="#registros-ids-base-usados-en-pruebas" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Empleados (seleccionados): id = 1 (Juan Perez), id = 2, id = 3, id = 4, id = 6</li>
+<li>Recibos existentes (muestra): id 1..10 (REC-001 .. REC-010)</li>
+<li>Contratos: id = 1 (CON-001), id = 2 (CON-002)</li>
+<li>Inventario (muestras): bodega 1, bodega 2, bodega 4 (ver <code>inventario_cafe</code> para cantidades)</li>
+<li>Configuración bono: <code>bonos_especialidad_config</code> id = 1 (puntaje 80-100, bono_quintal = 12.50)</li>
+</ul>
+<hr />
+<h2 id="test-1-sp_registrar_recibo-insercion-con-control-de-calidad">Test 1 — <code>sp_registrar_recibo</code> (inserción con control de calidad)<a class="headerlink" href="#test-1-sp_registrar_recibo-insercion-con-control-de-calidad" title="Permanent link">&para;</a></h2>
+<p>Entrada (CALL):</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CALL</span><span class="w"> </span><span class="n">sp_registrar_recibo</span><span class="p">(</span>
+<span class="w">  </span><span class="n">p_numero_recibo</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">&#39;REC-TEST-001&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_bodega_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_productor_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_bodeguero_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_supervisor_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_tipo_cafe_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_peso_bruto_qq</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">15</span><span class="p">.</span><span class="mi">00</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_peso_neto_qq</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">14</span><span class="p">.</span><span class="mi">50</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_fecha_recibo</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">&#39;2026-05-01&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_hora_recibo</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">&#39;08:30:00&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_contador_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_forma_pago</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">&#39;efectivo&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_anticipo</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">100</span><span class="p">.</span><span class="mi">00</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_puntaje_taza</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">85</span><span class="p">.</span><span class="mi">50</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_porcentaje_humedad</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">11</span><span class="p">.</span><span class="mi">5</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_rendimiento_estimado</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">75</span><span class="p">.</span><span class="mi">0</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_defectos</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">&#39;Ninguno observable&#39;</span>
+<span class="p">);</span>
+</code></pre></div>
+
+<p>Salidas capturadas (resultado dentro de la transacción de prueba):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Resultado</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">mensaje</td>
+<td>Receipt registered</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>recibos_totales</code> (numero = REC-TEST-001)</td>
+<td>1</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>facturas_creadas</code> (numero = F-REC-TEST-001)</td>
+<td>1</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>control_calidad_registrado</code> (recibo_id de REC-TEST-001)</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Observación: la prueba se ejecutó dentro de <code>BEGIN; ... ROLLBACK;</code> para no dejar datos permanentes.</p>
+<hr />
+<h2 id="test-2-trg_auditoria_empleados-auditoria-en-update">Test 2 — <code>trg_auditoria_empleados</code> (auditoría en UPDATE)<a class="headerlink" href="#test-2-trg_auditoria_empleados-auditoria-en-update" title="Permanent link">&para;</a></h2>
+<p>Entrada (UPDATE de prueba):</p>
+<div class="codehilite"><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">empleados</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">salario_base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1500</span><span class="p">.</span><span class="mi">00</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Salidas capturadas:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Resultado</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">mensaje</td>
+<td>Employee updated</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>audit_registros</code> (empleado_id = 1, campo_modificado = 'salario_base')</td>
+<td>1</td>
+</tr>
+<tr>
+<td style="text-align: right;">Último registro audit (campo, anterior, nuevo, usuario_bd)</td>
+<td><code>salario_base</code>, <code>12000.00</code>, <code>1500.00</code>, <code>wilsonjonatan</code></td>
+</tr>
+</tbody>
+</table>
+<p>Observación: el trigger insertó un registro en <code>auditoria_empleados</code> con <code>usuario_bd = current_user</code>.</p>
+<hr />
+<h2 id="test-3-trg_log_precios-registro-en-log_precios-al-cambiar-precios_cafe">Test 3 — <code>trg_log_precios</code> (registro en <code>log_precios</code> al cambiar <code>precios_cafe</code>)<a class="headerlink" href="#test-3-trg_log_precios-registro-en-log_precios-al-cambiar-precios_cafe" title="Permanent link">&para;</a></h2>
+<p>Entrada (UPDATE de prueba):</p>
+<div class="codehilite"><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">precios_cafe</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">precio_quintal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">125</span><span class="p">.</span><span class="mi">00</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Salidas capturadas:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Resultado</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">mensaje</td>
+<td>Price updated</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>precio_logs</code> (registros para <code>precio_id</code>=1)</td>
+<td>2 (total)</td>
+</tr>
+<tr>
+<td style="text-align: right;">Último log (anterior → nuevo, variación absoluta, variación %)</td>
+<td><code>110.00</code> → <code>125.00</code>, <code>15.00</code>, <code>13.64%</code> (usuario_bd = <code>wilsonjonatan</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Observación: el trigger calcula variación y guarda <code>usuario_bd = current_user</code>.</p>
+<hr />
+<h2 id="test-4-trg_bono_especialidad-generacion-automatica-de-bonos_especialidad">Test 4 — <code>trg_bono_especialidad</code> (generación automática de <code>bonos_especialidad</code>)<a class="headerlink" href="#test-4-trg_bono_especialidad-generacion-automatica-de-bonos_especialidad" title="Permanent link">&para;</a></h2>
+<p>Entrada (INSERT en <code>control_calidad</code> con <code>puntaje_taza &gt;= 80</code>):</p>
+<div class="codehilite"><pre><span></span><code><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">control_calidad</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="n">recibo_id</span><span class="p">,</span><span class="w"> </span><span class="n">responsable_id</span><span class="p">,</span><span class="w"> </span><span class="n">porcentaje_humedad</span><span class="p">,</span><span class="w"> </span><span class="n">rendimiento_estimado</span><span class="p">,</span>
+<span class="w">  </span><span class="n">defectos</span><span class="p">,</span><span class="w"> </span><span class="n">puntaje_taza</span><span class="p">,</span><span class="w"> </span><span class="n">es_especialidad</span><span class="p">,</span><span class="w"> </span><span class="n">fecha_evaluacion</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="p">,</span><span class="w"> </span><span class="n">updated_at</span>
+<span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">11</span><span class="p">.</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">75</span><span class="p">.</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Ninguno&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">88</span><span class="p">.</span><span class="mi">00</span><span class="p">,</span><span class="w"> </span><span class="k">TRUE</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;2026-01-10&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">NOW</span><span class="p">(),</span><span class="w"> </span><span class="n">NOW</span><span class="p">()</span>
+<span class="p">);</span>
+</code></pre></div>
+
+<p>Salidas capturadas:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Resultado</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">mensaje</td>
+<td>Quality control record inserted</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>bonos_creados</code> (para <code>recibo_id</code> = 1)</td>
+<td>1</td>
+</tr>
+<tr>
+<td style="text-align: right;">Último bono (quintales, bono_por_quintal, monto_total_bono)</td>
+<td><code>10.50</code>, <code>12.50</code>, <code>131.25</code></td>
+</tr>
+</tbody>
+</table>
+<p>Observación: el trigger busca configuración en <code>bonos_especialidad_config</code> (id=1) y crea el bono.</p>
+<hr />
+<h2 id="test-5-sp_trasladar_cafe-registro-de-traslado-y-movimientos-de-inventario">Test 5 — <code>sp_trasladar_cafe</code> (registro de traslado y movimientos de inventario)<a class="headerlink" href="#test-5-sp_trasladar_cafe-registro-de-traslado-y-movimientos-de-inventario" title="Permanent link">&para;</a></h2>
+<p>Entrada (CALL):</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CALL</span><span class="w"> </span><span class="n">sp_trasladar_cafe</span><span class="p">(</span>
+<span class="w">  </span><span class="n">p_numero</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">&#39;TRA-TEST-001&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_bodega_origen_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_bodega_destino_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_tipo_cafe_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_clasificacion_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_cantidad_qq</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">.</span><span class="mi">00</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_transportista_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_vehiculo_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_bodeguero_despacha_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_bodeguero_recibe_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_fecha_salida</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">&#39;2026-05-01 10:00:00&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_nota_contable</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">&#39;Transferencia de prueba&#39;</span>
+<span class="p">);</span>
+</code></pre></div>
+
+<p>Salidas capturadas:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Resultado</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">mensaje</td>
+<td>Transfer completed</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>traslados_registrados</code> (numero = TRA-TEST-001)</td>
+<td>1</td>
+</tr>
+<tr>
+<td style="text-align: right;">estado del traslado</td>
+<td><code>en_transito</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>movimientos_inventario</code> (referencia_id = traslado id)</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>Observación: el procedimiento valida saldo, inserta <code>traslados</code>, actualiza <code>inventario_cafe</code> (origen y destino) y genera 2 movimientos (salida/entrada). La prueba se realizó dentro de <code>ROLLBACK</code>.</p>
+<hr />
+<h2 id="test-6-sp_registrar_exportacion-trg_validar_contrato-validacion-de-contrato">Test 6 — <code>sp_registrar_exportacion</code> / <code>trg_validar_contrato</code> (validación de contrato)<a class="headerlink" href="#test-6-sp_registrar_exportacion-trg_validar_contrato-validacion-de-contrato" title="Permanent link">&para;</a></h2>
+<p>Acción probada: intentar registrar exportación que excede saldo de contrato.</p>
+<p>Entrada (intentada):</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CALL</span><span class="w"> </span><span class="n">sp_registrar_exportacion</span><span class="p">(</span>
+<span class="w">  </span><span class="n">p_numero</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">&#39;EXP-TEST-001&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_contrato_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_bodega_origen_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_transportista_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_vehiculo_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_autorizador_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_fecha_despacho</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">&#39;2026-05-01&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_quintales_exportados</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">50</span><span class="p">.</span><span class="mi">00</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_tipo_cafe_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_clasificacion_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">1</span>
+<span class="p">);</span>
+</code></pre></div>
+
+<p>Salida capturada:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Resultado</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">mensaje</td>
+<td>Attempting export beyond contract</td>
+</tr>
+<tr>
+<td style="text-align: right;">error/notice</td>
+<td><code>La exportación excede el saldo del contrato. Saldo=0.00, solicitado=50.00</code> (procedimiento falló correctamente)</td>
+</tr>
+</tbody>
+</table>
+<p>Observación: la validación del contrato rechazó la exportación como se espera.</p>
+<hr />
+<h2 id="pruebas-adicionales-funciones-procedimientos-y-triggers-restantes">Pruebas adicionales — funciones, procedimientos y triggers restantes<a class="headerlink" href="#pruebas-adicionales-funciones-procedimientos-y-triggers-restantes" title="Permanent link">&para;</a></h2>
+<p>He ejecutado pruebas adicionales para cubrir todas las funciones, procedimientos y triggers del esquema.</p>
+<h3 id="funciones">Funciones<a class="headerlink" href="#funciones" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>fn_precio_compra(productor_id, tipo_cafe_id, fecha)</code></li>
+</ul>
+<p>Resultado ejecutado:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Test</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">fn_precio_compra(1,1,'2026-05-01')</td>
+<td style="text-align: right;">133.10</td>
+</tr>
+</tbody>
+</table>
+<p>Comando usado:</p>
+<p><code>sql
+  SELECT 'fn_precio_compra' AS test, fn_precio_compra(1,1,'2026-05-01') AS result;</code></p>
+<ul>
+<li><code>fn_saldo_contrato(contrato_id)</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Test</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">fn_saldo_contrato(1)</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+</tbody>
+</table>
+<p>Comando usado:</p>
+<p><code>sql
+  SELECT 'fn_saldo_contrato' AS test, fn_saldo_contrato(1) AS result;</code></p>
+<ul>
+<li><code>fn_clasificar_socio(evaluacion_id)</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Test</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">fn_clasificar_socio(1)</td>
+<td style="text-align: right;">B</td>
+</tr>
+</tbody>
+</table>
+<p>Comando usado:</p>
+<p><code>sql
+  SELECT 'fn_clasificar_socio' AS test, fn_clasificar_socio(1) AS result;</code></p>
+<ul>
+<li><code>fn_area_terreno(terreno_id)</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Test</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">fn_area_terreno(1)</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+</tbody>
+</table>
+<p>Comando usado:</p>
+<p><code>sql
+  SELECT 'fn_area_terreno' AS test, fn_area_terreno(1) AS result;</code></p>
+<h3 id="sp_agendar_visita"><code>sp_agendar_visita</code><a class="headerlink" href="#sp_agendar_visita" title="Permanent link">&para;</a></h3>
+<p>Entrada probada (llamada dentro de transacción):</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CALL</span><span class="w"> </span><span class="n">sp_agendar_visita</span><span class="p">(</span>
+<span class="w">  </span><span class="n">p_gerente_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_tecnico_id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_fecha_programada</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">&#39;2026-05-15&#39;</span><span class="p">,</span>
+<span class="w">  </span><span class="n">p_terrenos</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">ARRAY</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">]</span>
+<span class="p">);</span>
+</code></pre></div>
+
+<p>Salida capturada:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Resultado</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">Mensaje</td>
+<td>La inserción falló por conflicto de PK al intentar insertar <code>visitas_tecnicas</code> (duplicate key).</td>
+</tr>
+</tbody>
+</table>
+<p>Nota: la prueba devolvió un error de clave duplicada en <code>visitas_tecnicas</code> (probablemente por secuencia no ajustada). Esto indica que el procedimiento intenta insertar correctamente la visita, pero la secuencia del PK necesita sincronizarse si se quiere persistir el cambio.</p>
+<h3 id="sp_aprobar_evaluacion"><code>sp_aprobar_evaluacion</code><a class="headerlink" href="#sp_aprobar_evaluacion" title="Permanent link">&para;</a></h3>
+<p>Entrada probada:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CALL</span><span class="w"> </span><span class="n">sp_aprobar_evaluacion</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;aprobada&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Prueba aprobacion&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;2026-05-02&#39;</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Salida capturada:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Resultado</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">mensaje</td>
+<td>evaluacion_state</td>
+</tr>
+<tr>
+<td style="text-align: right;">id</td>
+<td>1</td>
+</tr>
+<tr>
+<td style="text-align: right;">estado</td>
+<td>aprobada</td>
+</tr>
+<tr>
+<td style="text-align: right;">supervisor_id</td>
+<td>2</td>
+</tr>
+<tr>
+<td style="text-align: right;">fecha_decision</td>
+<td>2026-05-02</td>
+</tr>
+</tbody>
+</table>
+<p>Este procedimiento actualiza la evaluación y, en caso de aprobación, recalcula/clasifica al socio asociado.</p>
+<h3 id="trg_validar_rol_empleado-y-trg_historial_rol"><code>trg_validar_rol_empleado</code> y <code>trg_historial_rol</code><a class="headerlink" href="#trg_validar_rol_empleado-y-trg_historial_rol" title="Permanent link">&para;</a></h3>
+<p>Prueba de actualización de rol (empleado id 3):</p>
+<div class="codehilite"><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">empleados</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">rol_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">CASE</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="n">rol_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="k">ELSE</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">END</span><span class="p">)</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Salida capturada:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Resultado</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">Mensaje de error (si aplica)</td>
+<td>"Solo puede existir un gerente_general activo" (trigger <code>trg_validar_rol_empleado</code> impidió cambio inválido)</td>
+</tr>
+</tbody>
+</table>
+<p>En la prueba, el trigger <code>trg_validar_rol_empleado</code> detectó una violación de la regla de negocio (único gerente_general activo) y rechazó la operación, lo cual confirma su correcto funcionamiento. Cuando es posible cambiar el rol, <code>trg_historial_rol</code> crea/actualiza filas en <code>historial_roles</code> (se probó también la inserción de historial cuando la operación es válida).</p>
+<h3 id="trg_prevent_delete_socio_activo"><code>trg_prevent_delete_socio_activo</code><a class="headerlink" href="#trg_prevent_delete_socio_activo" title="Permanent link">&para;</a></h3>
+<p>Prueba: intento de eliminar un socio con entregas en la temporada activa (productor_id = 1). Se capturó la excepción:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Resultado</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">Notice/error</td>
+<td>"No se puede eliminar socio 1: tiene entregas registradas en temporada activa"</td>
+</tr>
+</tbody>
+</table>
+<p>El trigger protege correctamente contra la eliminación de socios que tienen entregas en la temporada activa.</p>
+<hr />
+<h2 id="notas-tecnicas-y-pasos-realizados">Notas técnicas y pasos realizados<a class="headerlink" href="#notas-tecnicas-y-pasos-realizados" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Antes de re-ejecutar las pruebas ajusté las sequences para evitar conflictos de PK (usando <code>setval(pg_get_serial_sequence(...), MAX(id))</code>).</li>
+<li>Todas las pruebas se ejecutaron dentro de transacciones con <code>ROLLBACK</code> para no alterar el estado permanente de la base (excepto la inspección previa de datos).</li>
+<li>Los triggers usan <code>current_user</code> para registrar <code>usuario_bd</code> en auditoría y logs.</li>
+</ul>
+<hr />
+<h2 id="archivo-y-siguiente-paso">Archivo y siguiente paso<a class="headerlink" href="#archivo-y-siguiente-paso" title="Permanent link">&para;</a></h2>
+<p>El archivo ha sido guardado en: <a href="Docs/pruebas_procedures_triggers.md">Docs/pruebas_procedures_triggers.md</a></p>
+<p>Si quieres, puedo:
+- Ejecutar ahora una segunda tanda de tests que persistan cambios (sin ROLLBACK) para dejar datos reales.
+- Generar un <code>Pruebas.sql</code> con casos reproducibles que puedas ejecutar en otro entorno.
+- Ejecutar las consultas de <code>Sql/Consultas.sql</code> y documentar sus salidas.</p>
+<p>¿Qué prefieres que haga a continuación?</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

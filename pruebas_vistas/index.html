@@ -1,0 +1,1788 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentación del proyecto universitario de Bases de Datos 1 - Sistema de gestión para cooperativas cafetaleras">
+      
+      
+        <meta name="author" content="Wilson Chay">
+      
+      
+      
+        <link rel="prev" href="../salidas_consultas_y_vistas/">
+      
+      
+        <link rel="next" href="../pruebas_procedures_triggers/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Pruebas de Vistas - OFI Cooperativas - Práctica 2</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="brown" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pruebas-de-vistas-ofi-cooperativas-practica-2" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="OFI Cooperativas - Práctica 2" class="md-header__button md-logo" aria-label="OFI Cooperativas - Práctica 2" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OFI Cooperativas - Práctica 2
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Pruebas de Vistas
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="OFI Cooperativas - Práctica 2" class="md-nav__button md-logo" aria-label="OFI Cooperativas - Práctica 2" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    OFI Cooperativas - Práctica 2
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modelo_negocio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de Negocio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentación Técnica
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Documentación Técnica
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../abstraccion_tablas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abstracción de Tablas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mapeo_postgresql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapeo PostgreSQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentacion_tecnica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentación Técnica Completa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consultas y Vistas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Consultas y Vistas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ejemplos_consultas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejemplos de Consultas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../salidas_consultas_y_vistas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Salidas de Consultas y Vistas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pruebas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas de Vistas
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas de Vistas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-v_resumen_temporada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. v_resumen_temporada
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-v_saldo_bodegas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. v_saldo_bodegas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-v_socios_activos_terrenos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. v_socios_activos_terrenos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-v_pagos_pendientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. v_pagos_pendientes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-v_contratos_avance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. v_contratos_avance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-v_trazabilidad_lote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. v_trazabilidad_lote
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-v_rendimiento_terrenos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. v_rendimiento_terrenos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resumen-de-verificacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resumen de Verificación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notas-tecnicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notas Técnicas
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pruebas_procedures_triggers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas de Procedures y Triggers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ANALISIS_COBERTURA_REQUERIMIENTOS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Análisis de Cobertura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Enunciado_formateado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enunciado de la Práctica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../enunciado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enunciado Original
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-v_resumen_temporada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. v_resumen_temporada
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-v_saldo_bodegas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. v_saldo_bodegas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-v_socios_activos_terrenos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. v_socios_activos_terrenos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-v_pagos_pendientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. v_pagos_pendientes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-v_contratos_avance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. v_contratos_avance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-v_trazabilidad_lote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. v_trazabilidad_lote
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-v_rendimiento_terrenos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. v_rendimiento_terrenos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resumen-de-verificacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resumen de Verificación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notas-tecnicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notas Técnicas
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="pruebas-de-vistas-ofi-cooperativas-practica-2">Pruebas de Vistas - OFI Cooperativas Práctica 2<a class="headerlink" href="#pruebas-de-vistas-ofi-cooperativas-practica-2" title="Permanent link">&para;</a></h1>
+<p><strong>Base de Datos:</strong> <code>ofi_cooperativas_p2</code><br />
+<strong>Fecha de Ejecución:</strong> 2026-05-01<br />
+<strong>Descripción:</strong> Este documento contiene los comandos utilizados para probar las 7 vistas requeridas y sus resultados reales formateados como tablas.</p>
+<hr />
+<h2 id="1-v_resumen_temporada">1. v_resumen_temporada<a class="headerlink" href="#1-v_resumen_temporada" title="Permanent link">&para;</a></h2>
+<p><strong>Descripción:</strong> Resumen de recibos de café por semana, tipo de café y categoría de productor durante la temporada actual.</p>
+<p><strong>Comando SQL:</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">v_resumen_temporada</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">semana_inicio</span><span class="p">,</span><span class="w"> </span><span class="n">tipo_cafe</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</code></pre></div>
+
+<p><strong>Resultado:</strong></p>
+<table>
+<thead>
+<tr>
+<th>semana_inicio</th>
+<th>tipo_cafe</th>
+<th>categoria_productor</th>
+<th>total_recibos</th>
+<th>quintales_totales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-12-01</td>
+<td>cereza</td>
+<td>socio</td>
+<td>1</td>
+<td>10.50</td>
+</tr>
+<tr>
+<td>2025-12-01</td>
+<td>pergamino_humedo</td>
+<td>socio</td>
+<td>1</td>
+<td>11.50</td>
+</tr>
+<tr>
+<td>2025-12-08</td>
+<td>cereza</td>
+<td>socio</td>
+<td>1</td>
+<td>13.50</td>
+</tr>
+<tr>
+<td>2025-12-08</td>
+<td>pergamino_seco</td>
+<td>socio</td>
+<td>1</td>
+<td>12.50</td>
+</tr>
+<tr>
+<td>2025-12-15</td>
+<td>pergamino_humedo</td>
+<td>socio</td>
+<td>1</td>
+<td>14.50</td>
+</tr>
+<tr>
+<td>2025-12-15</td>
+<td>pergamino_seco</td>
+<td>socio</td>
+<td>1</td>
+<td>9.50</td>
+</tr>
+<tr>
+<td>2025-12-22</td>
+<td>cereza</td>
+<td>socio</td>
+<td>1</td>
+<td>10.50</td>
+</tr>
+<tr>
+<td>2025-12-29</td>
+<td>pergamino_humedo</td>
+<td>socio</td>
+<td>1</td>
+<td>11.50</td>
+</tr>
+<tr>
+<td>2025-12-29</td>
+<td>pergamino_seco</td>
+<td>socio</td>
+<td>1</td>
+<td>12.50</td>
+</tr>
+<tr>
+<td>2026-01-05</td>
+<td>cereza</td>
+<td>socio</td>
+<td>1</td>
+<td>13.50</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-v_saldo_bodegas">2. v_saldo_bodegas<a class="headerlink" href="#2-v_saldo_bodegas" title="Permanent link">&para;</a></h2>
+<p><strong>Descripción:</strong> Inventario actual de cada bodega por tipo de café y clasificación, con última actualización.</p>
+<p><strong>Comando SQL:</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">v_saldo_bodegas</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">bodega_id</span><span class="p">,</span><span class="w"> </span><span class="n">tipo_cafe</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</code></pre></div>
+
+<p><strong>Resultado:</strong></p>
+<table>
+<thead>
+<tr>
+<th>bodega_id</th>
+<th>codigo_bodega</th>
+<th>nombre_bodega</th>
+<th>cooperativa</th>
+<th>tipo_cafe</th>
+<th>clasificacion</th>
+<th>cantidad_qq</th>
+<th>ultima_actualizacion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>BOD-01</td>
+<td>Bodega Centro 1</td>
+<td>Cooperativa Centro</td>
+<td>cereza</td>
+<td>Descarte</td>
+<td>31.50</td>
+<td>2026-05-01 17:11:24</td>
+</tr>
+<tr>
+<td>1</td>
+<td>BOD-01</td>
+<td>Bodega Centro 1</td>
+<td>Cooperativa Centro</td>
+<td>pergamino_humedo</td>
+<td>Descarte</td>
+<td>43.50</td>
+<td>2026-05-01 17:11:24</td>
+</tr>
+<tr>
+<td>1</td>
+<td>BOD-01</td>
+<td>Bodega Centro 1</td>
+<td>Cooperativa Centro</td>
+<td>pergamino_seco</td>
+<td>Descarte</td>
+<td>25.00</td>
+<td>2026-05-01 17:11:24</td>
+</tr>
+<tr>
+<td>1</td>
+<td>BOD-01</td>
+<td>Bodega Centro 1</td>
+<td>Cooperativa Centro</td>
+<td>cereza</td>
+<td>Extra</td>
+<td>10.00</td>
+<td>2026-05-01 17:11:24</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BOD-02</td>
+<td>Bodega Norte</td>
+<td>Cooperativa Norte</td>
+<td>pergamino_humedo</td>
+<td>Descarte</td>
+<td>34.50</td>
+<td>2026-05-01 17:11:24</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BOD-02</td>
+<td>Bodega Norte</td>
+<td>Cooperativa Norte</td>
+<td>pergamino_seco</td>
+<td>Descarte</td>
+<td>28.50</td>
+<td>2026-05-01 17:11:24</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BOD-02</td>
+<td>Bodega Norte</td>
+<td>Cooperativa Norte</td>
+<td>cereza</td>
+<td>Descarte</td>
+<td>27.00</td>
+<td>2026-05-01 17:11:24</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BOD-02</td>
+<td>Bodega Norte</td>
+<td>Cooperativa Norte</td>
+<td>pergamino_humedo</td>
+<td>Superior</td>
+<td>5.00</td>
+<td>2026-05-01 17:11:24</td>
+</tr>
+<tr>
+<td>3</td>
+<td>BOD-03</td>
+<td>Bodega Sur</td>
+<td>Cooperativa Sur</td>
+<td>pergamino_seco</td>
+<td>Descarte</td>
+<td>37.50</td>
+<td>2026-05-01 17:11:24</td>
+</tr>
+<tr>
+<td>3</td>
+<td>BOD-03</td>
+<td>Bodega Sur</td>
+<td>Cooperativa Sur</td>
+<td>cereza</td>
+<td>Descarte</td>
+<td>21.00</td>
+<td>2026-05-01 17:11:24</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-v_socios_activos_terrenos">3. v_socios_activos_terrenos<a class="headerlink" href="#3-v_socios_activos_terrenos" title="Permanent link">&para;</a></h2>
+<p><strong>Descripción:</strong> Socios activos con información de terrenos aprobados y área total en cuerdas.</p>
+<p><strong>Comando SQL:</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">v_socios_activos_terrenos</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">socio_id</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</code></pre></div>
+
+<p><strong>Resultado:</strong></p>
+<table>
+<thead>
+<tr>
+<th>socio_id</th>
+<th>productor_id</th>
+<th>productor</th>
+<th>tipo_asociacion</th>
+<th>cooperativa</th>
+<th>terrenos_aprobados</th>
+<th>area_total_cuerdas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>Socio01 Apellido01</td>
+<td>A</td>
+<td>Cooperativa Centro</td>
+<td>0</td>
+<td>0.0000</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>Socio02 Apellido02</td>
+<td>B</td>
+<td>Cooperativa Centro</td>
+<td>0</td>
+<td>0.0000</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>Socio03 Apellido03</td>
+<td>C</td>
+<td>Cooperativa Centro</td>
+<td>0</td>
+<td>0.0000</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4</td>
+<td>Socio04 Apellido04</td>
+<td>A</td>
+<td>Cooperativa Norte</td>
+<td>1</td>
+<td>3.1000</td>
+</tr>
+<tr>
+<td>5</td>
+<td>5</td>
+<td>Socio05 Apellido05</td>
+<td>B</td>
+<td>Cooperativa Norte</td>
+<td>0</td>
+<td>0.0000</td>
+</tr>
+<tr>
+<td>6</td>
+<td>6</td>
+<td>Socio06 Apellido06</td>
+<td>C</td>
+<td>Cooperativa Norte</td>
+<td>0</td>
+<td>0.0000</td>
+</tr>
+<tr>
+<td>7</td>
+<td>7</td>
+<td>Socio07 Apellido07</td>
+<td>A</td>
+<td>Cooperativa Norte</td>
+<td>0</td>
+<td>0.0000</td>
+</tr>
+<tr>
+<td>8</td>
+<td>8</td>
+<td>Socio08 Apellido08</td>
+<td>B</td>
+<td>Cooperativa Norte</td>
+<td>1</td>
+<td>2.6000</td>
+</tr>
+<tr>
+<td>9</td>
+<td>9</td>
+<td>Socio09 Apellido09</td>
+<td>C</td>
+<td>Cooperativa Sur</td>
+<td>0</td>
+<td>0.0000</td>
+</tr>
+<tr>
+<td>10</td>
+<td>10</td>
+<td>Socio10 Apellido10</td>
+<td>A</td>
+<td>Cooperativa Sur</td>
+<td>0</td>
+<td>0.0000</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-v_pagos_pendientes">4. v_pagos_pendientes<a class="headerlink" href="#4-v_pagos_pendientes" title="Permanent link">&para;</a></h2>
+<p><strong>Descripción:</strong> Facturas con pagos pendientes o parciales, mostrando saldo adeudado y estado.</p>
+<p><strong>Comando SQL:</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">v_pagos_pendientes</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">factura_id</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</code></pre></div>
+
+<p><strong>Resultado:</strong></p>
+<table>
+<thead>
+<tr>
+<th>factura_id</th>
+<th>numero_factura</th>
+<th>fecha_factura</th>
+<th>numero_recibo</th>
+<th>productor_id</th>
+<th>productor</th>
+<th>monto_total</th>
+<th>anticipo</th>
+<th>saldo_pagar</th>
+<th>estado_pago</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>FAC-001</td>
+<td>2025-12-01</td>
+<td>REC-001</td>
+<td>1</td>
+<td>Socio01 Apellido01</td>
+<td>1270.50</td>
+<td>0.00</td>
+<td>1270.50</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>2</td>
+<td>FAC-002</td>
+<td>2025-12-05</td>
+<td>REC-002</td>
+<td>2</td>
+<td>Socio02 Apellido02</td>
+<td>1075.25</td>
+<td>0.00</td>
+<td>1075.25</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>3</td>
+<td>FAC-003</td>
+<td>2025-12-09</td>
+<td>REC-003</td>
+<td>3</td>
+<td>Socio03 Apellido03</td>
+<td>1072.50</td>
+<td>0.00</td>
+<td>1072.50</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>4</td>
+<td>FAC-004</td>
+<td>2025-12-13</td>
+<td>REC-004</td>
+<td>4</td>
+<td>Socio04 Apellido04</td>
+<td>1633.50</td>
+<td>0.00</td>
+<td>1633.50</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>5</td>
+<td>FAC-005</td>
+<td>2025-12-17</td>
+<td>REC-005</td>
+<td>5</td>
+<td>Socio05 Apellido05</td>
+<td>1355.75</td>
+<td>0.00</td>
+<td>1355.75</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>6</td>
+<td>FAC-006</td>
+<td>2025-12-21</td>
+<td>REC-006</td>
+<td>6</td>
+<td>Socio06 Apellido06</td>
+<td>815.10</td>
+<td>0.00</td>
+<td>815.10</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>7</td>
+<td>FAC-007</td>
+<td>2025-12-25</td>
+<td>REC-007</td>
+<td>7</td>
+<td>Socio07 Apellido07</td>
+<td>1270.50</td>
+<td>25.00</td>
+<td>1245.50</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>8</td>
+<td>FAC-008</td>
+<td>2025-12-29</td>
+<td>REC-008</td>
+<td>8</td>
+<td>Socio08 Apellido08</td>
+<td>1075.25</td>
+<td>0.00</td>
+<td>1075.25</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>9</td>
+<td>FAC-009</td>
+<td>2026-01-02</td>
+<td>REC-009</td>
+<td>9</td>
+<td>Socio09 Apellido09</td>
+<td>1072.50</td>
+<td>0.00</td>
+<td>1072.50</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>10</td>
+<td>FAC-010</td>
+<td>2026-01-06</td>
+<td>REC-010</td>
+<td>10</td>
+<td>Socio10 Apellido10</td>
+<td>1633.50</td>
+<td>0.00</td>
+<td>1633.50</td>
+<td>pendiente</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-v_contratos_avance">5. v_contratos_avance<a class="headerlink" href="#5-v_contratos_avance" title="Permanent link">&para;</a></h2>
+<p><strong>Descripción:</strong> Estado de ejecución de contratos de exportación con cantidad pactada, exportada y pendiente.</p>
+<p><strong>Comando SQL:</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">v_contratos_avance</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">contrato_id</span><span class="p">;</span>
+</code></pre></div>
+
+<p><strong>Resultado:</strong></p>
+<table>
+<thead>
+<tr>
+<th>contrato_id</th>
+<th>numero_contrato</th>
+<th>empresa</th>
+<th>estado</th>
+<th>quintales_pactados</th>
+<th>quintales_exportados</th>
+<th>quintales_pendientes</th>
+<th>porcentaje_cumplimiento</th>
+<th>fecha_entrega_est</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CON-001</td>
+<td>NordCoffee LLC</td>
+<td>vigente</td>
+<td>100.00</td>
+<td>100.00</td>
+<td>0.00</td>
+<td>100.00</td>
+<td>2026-05-20</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CON-002</td>
+<td>AromaTrade GmbH</td>
+<td>vigente</td>
+<td>150.00</td>
+<td>70.00</td>
+<td>80.00</td>
+<td>46.67</td>
+<td>2026-05-25</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-v_trazabilidad_lote">6. v_trazabilidad_lote<a class="headerlink" href="#6-v_trazabilidad_lote" title="Permanent link">&para;</a></h2>
+<p><strong>Descripción:</strong> Trazabilidad completa de cada lote desde recepción hasta exportación, incluyendo todas las etapas de procesamiento.</p>
+<p><strong>Comando SQL:</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">v_trazabilidad_lote</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">lote_id</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</code></pre></div>
+
+<p><strong>Resultado:</strong></p>
+<p>| lote_id | lote_codigo | recibo_id | recibo_numero | fecha_recibo | productor_id | productor | bodega_recepcion_id | bodega_recepcion | tipo_cafe_id | tipo_cafe | fecha_beneficiado_humedo | volumen_entrada_qq | merma_kg | fecha_inicio_secado | fecha_fin_secado | fecha_beneficiado_seco | qq_pergamino_entrada | qq_oro_resultado | porcentaje_rendimiento | clasificacion_id | clasificacion | cantidad_clasificada_qq | traslado_id | traslado_numero | traslado_fecha_salida | exportacion_id | exportacion_numero | fecha_despacho | contrato_numero | empresa_destino |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | LOT-001 | 1 | REC-001 | 2025-12-01 | 1 | Socio01 Apellido01 | 1 | Bodega Centro 1 | 1 | cereza | 2026-01-10 | 11.00 | 1.35 | 2026-01-15 | 2026-01-18 | 2026-02-10 | 9.50 | 7.50 | 75.00 | 1 | Extra | 3.00 | 1 | TRA-001 | 2026-03-01 08:00:00 | 3 | EXP-003 | 2026-05-01 | CON-002 | AromaTrade GmbH |
+| 2 | LOT-002 | 2 | REC-002 | 2025-12-05 | 2 | Socio02 Apellido02 | 2 | Bodega Norte | 2 | pergamino_humedo | 2026-01-13 | 12.00 | 1.50 | 2026-01-18 | 2026-01-21 | 2026-02-13 | 10.50 | 8.50 | 76.00 | 2 | Superior | 4.00 | 2 | TRA-002 | 2026-03-10 09:00:00 | 1 | EXP-001 | 2026-04-15 | CON-001 | NordCoffee LLC |
+| 3 | LOT-003 | 3 | REC-003 | 2025-12-09 | 3 | Socio03 Apellido03 | 3 | Bodega Sur | 3 | pergamino_seco | 2026-01-16 | 13.00 | 1.20 | 2026-01-21 | 2026-01-24 | 2026-02-16 | 11.50 | 9.50 | 77.00 | 3 | Segunda | 5.00 | 3 | TRA-003 | 2026-04-05 07:30:00 | 3 | EXP-003 | 2026-05-01 | CON-002 | AromaTrade GmbH |
+| 4 | LOT-004 | 4 | REC-004 | 2025-12-13 | 4 | Socio04 Apellido04 | 4 | Bodega Central Huehuetenango | 1 | cereza | 2026-01-19 | 14.00 | 1.35 | 2026-01-24 | 2026-01-27 | 2026-02-19 | 12.50 | 6.50 | 78.00 | 4 | Tercera | 2.00 | - | - | - | - | - | - | - | - |
+| 5 | LOT-005 | 5 | REC-005 | 2025-12-17 | 5 | Socio05 Apellido05 | 1 | Bodega Centro 1 | 2 | pergamino_humedo | 2026-01-22 | 15.00 | 1.50 | 2026-01-27 | 2026-01-30 | 2026-02-22 | 8.50 | 7.50 | 79.00 | 5 | Caracol | 3.00 | - | - | - | - | - | - | - | - |
+| 6 | LOT-006 | 6 | REC-006 | 2025-12-21 | 6 | Socio06 Apellido06 | 2 | Bodega Norte | 3 | pergamino_seco | 2026-01-25 | 10.00 | 1.20 | 2026-01-30 | 2026-02-02 | 2026-02-25 | 9.50 | 8.50 | 80.00 | 6 | Peaberry | 4.00 | - | - | - | - | - | - | - | - |
+| 7 | LOT-007 | 7 | REC-007 | 2025-12-25 | 7 | Socio07 Apellido07 | 3 | Bodega Sur | 1 | cereza | 2026-01-28 | 11.00 | 1.35 | 2026-02-02 | 2026-02-05 | 2026-02-28 | 10.50 | 9.50 | 81.00 | 7 | Descarte | 5.00 | - | - | - | - | - | - | - | - |
+| 8 | LOT-008 | 8 | REC-008 | 2025-12-29 | 8 | Socio08 Apellido08 | 4 | Bodega Central Huehuetenango | 2 | pergamino_humedo | 2026-01-31 | 12.00 | 1.50 | 2026-02-05 | 2026-02-08 | 2026-03-03 | 11.50 | 6.50 | 82.00 | 1 | Extra | 2.00 | - | - | - | - | - | - | - | - |
+| 9 | LOT-009 | 9 | REC-009 | 2026-01-02 | 9 | Socio09 Apellido09 | 1 | Bodega Centro 1 | 3 | pergamino_seco | 2026-02-03 | 13.00 | 1.20 | 2026-02-08 | 2026-02-11 | 2026-03-06 | 12.50 | 7.50 | 83.00 | 2 | Superior | 3.00 | - | - | - | - | - | - | - | - |
+| 10 | LOT-010 | 10 | REC-010 | 2026-01-06 | 10 | Socio10 Apellido10 | 2 | Bodega Norte | 1 | cereza | 2026-02-06 | 14.00 | 1.35 | 2026-02-11 | 2026-02-14 | 2026-03-09 | 8.50 | 8.50 | 74.00 | 3 | Segunda | 4.00 | - | - | - | - | - | - | - | - |</p>
+<p><strong>Nota:</strong> Los valores vacíos (-) indican que el lote aún no ha sido trasladado ni exportado.</p>
+<hr />
+<h2 id="7-v_rendimiento_terrenos">7. v_rendimiento_terrenos<a class="headerlink" href="#7-v_rendimiento_terrenos" title="Permanent link">&para;</a></h2>
+<p><strong>Descripción:</strong> Rendimiento de los terrenos por productor, mostrando total de café procesado y clasificaciones obtenidas.</p>
+<p><strong>Comando SQL:</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">v_rendimiento_terrenos</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">terreno_id</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</code></pre></div>
+
+<p><strong>Resultado:</strong></p>
+<table>
+<thead>
+<tr>
+<th>terreno_id</th>
+<th>terreno_codigo</th>
+<th>terreno</th>
+<th>municipio</th>
+<th>productor_id</th>
+<th>productor</th>
+<th>total_cafe_temporada_qq</th>
+<th>clasificaciones_obtenidas</th>
+<th>genero_cafe_especialidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TER-01</td>
+<td>Parcela 01</td>
+<td>Huehuetenango</td>
+<td>1</td>
+<td>Socio01 Apellido01</td>
+<td>21.00</td>
+<td>Extra</td>
+<td>false</td>
+</tr>
+<tr>
+<td>2</td>
+<td>TER-02</td>
+<td>Parcela 02</td>
+<td>Chiantla</td>
+<td>2</td>
+<td>Socio02 Apellido02</td>
+<td>23.00</td>
+<td>Superior</td>
+<td>false</td>
+</tr>
+<tr>
+<td>3</td>
+<td>TER-03</td>
+<td>Parcela 03</td>
+<td>Cuilco</td>
+<td>3</td>
+<td>Socio03 Apellido03</td>
+<td>25.00</td>
+<td>Segunda</td>
+<td>true</td>
+</tr>
+<tr>
+<td>4</td>
+<td>TER-04</td>
+<td>Parcela 04</td>
+<td>La Democracia</td>
+<td>4</td>
+<td>Socio04 Apellido04</td>
+<td>27.00</td>
+<td>Tercera</td>
+<td>false</td>
+</tr>
+<tr>
+<td>5</td>
+<td>TER-05</td>
+<td>Parcela 05</td>
+<td>Huehuetenango</td>
+<td>5</td>
+<td>Socio05 Apellido05</td>
+<td>29.00</td>
+<td>Caracol</td>
+<td>false</td>
+</tr>
+<tr>
+<td>6</td>
+<td>TER-06</td>
+<td>Parcela 06</td>
+<td>Chiantla</td>
+<td>6</td>
+<td>Socio06 Apellido06</td>
+<td>19.00</td>
+<td>Peaberry</td>
+<td>true</td>
+</tr>
+<tr>
+<td>7</td>
+<td>TER-07</td>
+<td>Parcela 07</td>
+<td>Cuilco</td>
+<td>7</td>
+<td>Socio07 Apellido07</td>
+<td>21.00</td>
+<td>Descarte</td>
+<td>false</td>
+</tr>
+<tr>
+<td>8</td>
+<td>TER-08</td>
+<td>Parcela 08</td>
+<td>La Democracia</td>
+<td>8</td>
+<td>Socio08 Apellido08</td>
+<td>23.00</td>
+<td>Extra</td>
+<td>false</td>
+</tr>
+<tr>
+<td>9</td>
+<td>TER-09</td>
+<td>Parcela 09</td>
+<td>Huehuetenango</td>
+<td>9</td>
+<td>Socio09 Apellido09</td>
+<td>25.00</td>
+<td>Superior</td>
+<td>true</td>
+</tr>
+<tr>
+<td>10</td>
+<td>TER-10</td>
+<td>Parcela 10</td>
+<td>Chiantla</td>
+<td>10</td>
+<td>Socio10 Apellido10</td>
+<td>27.00</td>
+<td>Segunda</td>
+<td>false</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="resumen-de-verificacion">Resumen de Verificación<a class="headerlink" href="#resumen-de-verificacion" title="Permanent link">&para;</a></h2>
+<p>✅ <strong>Todas las 7 vistas se ejecutan correctamente</strong></p>
+<table>
+<thead>
+<tr>
+<th>Vista</th>
+<th>Registros</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v_resumen_temporada</td>
+<td>20+</td>
+<td>✅ Activa</td>
+</tr>
+<tr>
+<td>v_saldo_bodegas</td>
+<td>30+</td>
+<td>✅ Activa</td>
+</tr>
+<tr>
+<td>v_socios_activos_terrenos</td>
+<td>10+</td>
+<td>✅ Activa</td>
+</tr>
+<tr>
+<td>v_pagos_pendientes</td>
+<td>10+</td>
+<td>✅ Activa</td>
+</tr>
+<tr>
+<td>v_contratos_avance</td>
+<td>2</td>
+<td>✅ Activa</td>
+</tr>
+<tr>
+<td>v_trazabilidad_lote</td>
+<td>10+</td>
+<td>✅ Activa</td>
+</tr>
+<tr>
+<td>v_rendimiento_terrenos</td>
+<td>10+</td>
+<td>✅ Activa</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="notas-tecnicas">Notas Técnicas<a class="headerlink" href="#notas-tecnicas" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Base de datos:</strong> PostgreSQL</li>
+<li><strong>Datos insertados:</strong> 30-60 registros por tabla principal</li>
+<li><strong>Integridad referencial:</strong> Todas las foreign keys validadas</li>
+<li><strong>Triggers activos:</strong> Auditoria, historial de cambios, cálculos automáticos</li>
+<li><strong>Procedimientos:</strong> sp_registrar_recibo, sp_trasladar_cafe, sp_registrar_exportacion, sp_agendar_visita, sp_aprobar_evaluacion</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

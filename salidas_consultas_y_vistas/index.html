@@ -1,0 +1,3125 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentación del proyecto universitario de Bases de Datos 1 - Sistema de gestión para cooperativas cafetaleras">
+      
+      
+        <meta name="author" content="Wilson Chay">
+      
+      
+      
+        <link rel="prev" href="../ejemplos_consultas/">
+      
+      
+        <link rel="next" href="../pruebas_vistas/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Salidas de Consultas y Vistas - OFI Cooperativas - Práctica 2</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="brown" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#salidas-de-consultas-y-vistas" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="OFI Cooperativas - Práctica 2" class="md-header__button md-logo" aria-label="OFI Cooperativas - Práctica 2" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OFI Cooperativas - Práctica 2
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Salidas de Consultas y Vistas
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="OFI Cooperativas - Práctica 2" class="md-nav__button md-logo" aria-label="OFI Cooperativas - Práctica 2" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    OFI Cooperativas - Práctica 2
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modelo_negocio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de Negocio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentación Técnica
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Documentación Técnica
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../abstraccion_tablas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abstracción de Tablas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mapeo_postgresql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapeo PostgreSQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentacion_tecnica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentación Técnica Completa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consultas y Vistas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Consultas y Vistas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ejemplos_consultas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejemplos de Consultas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Salidas de Consultas y Vistas
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Salidas de Consultas y Vistas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#consulta-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consulta 1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consulta-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consulta 2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vista-v_resumen_temporada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vista v_resumen_temporada
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vista-v_saldo_bodegas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vista v_saldo_bodegas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vista-v_socios_activos_terrenos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vista v_socios_activos_terrenos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vista-v_pagos_pendientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vista v_pagos_pendientes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vista-v_contratos_avance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vista v_contratos_avance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vista-v_trazabilidad_lote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vista v_trazabilidad_lote
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vista-v_rendimiento_terrenos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vista v_rendimiento_terrenos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nota-sobre-consultas-3-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nota sobre Consultas 3-10
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pruebas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pruebas_vistas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas de Vistas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pruebas_procedures_triggers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas de Procedures y Triggers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ANALISIS_COBERTURA_REQUERIMIENTOS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Análisis de Cobertura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Enunciado_formateado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enunciado de la Práctica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../enunciado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enunciado Original
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#consulta-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consulta 1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consulta-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consulta 2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vista-v_resumen_temporada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vista v_resumen_temporada
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vista-v_saldo_bodegas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vista v_saldo_bodegas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vista-v_socios_activos_terrenos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vista v_socios_activos_terrenos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vista-v_pagos_pendientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vista v_pagos_pendientes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vista-v_contratos_avance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vista v_contratos_avance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vista-v_trazabilidad_lote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vista v_trazabilidad_lote
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vista-v_rendimiento_terrenos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vista v_rendimiento_terrenos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nota-sobre-consultas-3-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nota sobre Consultas 3-10
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="salidas-de-consultas-y-vistas">Salidas de consultas y vistas<a class="headerlink" href="#salidas-de-consultas-y-vistas" title="Permanent link">&para;</a></h1>
+<p>Documento de evidencia con las salidas obtenidas al ejecutar las consultas de analisis y las vistas requeridas sobre la base <code>ofi_cooperativas_practica2</code>.</p>
+<p>Fecha de referencia: 2026-05-01</p>
+<h2 id="consulta-1">Consulta 1<a class="headerlink" href="#consulta-1" title="Permanent link">&para;</a></h2>
+<p>Ranking de socios por rentabilidad compuesta en la temporada activa.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Socio</th>
+<th>Tipo</th>
+<th>Quintales</th>
+<th>Monto Bruto</th>
+<th>Bonos</th>
+<th>Total</th>
+<th>Ranking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>Socio04 Apellido04</td>
+<td>A</td>
+<td>27.00</td>
+<td>3370.95</td>
+<td>0.00</td>
+<td>3370.95</td>
+<td>1</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Socio10 Apellido10</td>
+<td>A</td>
+<td>27.00</td>
+<td>3370.95</td>
+<td>0.00</td>
+<td>3370.95</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Socio01 Apellido01</td>
+<td>A</td>
+<td>21.00</td>
+<td>2621.85</td>
+<td>0.00</td>
+<td>2621.85</td>
+<td>3</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Socio07 Apellido07</td>
+<td>A</td>
+<td>21.00</td>
+<td>2621.85</td>
+<td>0.00</td>
+<td>2621.85</td>
+<td>3</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Socio13 Apellido13</td>
+<td>A</td>
+<td>10.50</td>
+<td>1270.50</td>
+<td>0.00</td>
+<td>1270.50</td>
+<td>5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Socio05 Apellido05</td>
+<td>B</td>
+<td>29.00</td>
+<td>2775.30</td>
+<td>0.00</td>
+<td>2775.30</td>
+<td>1</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Socio11 Apellido11</td>
+<td>B</td>
+<td>29.00</td>
+<td>2775.30</td>
+<td>0.00</td>
+<td>2775.30</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Socio02 Apellido02</td>
+<td>B</td>
+<td>23.00</td>
+<td>2201.10</td>
+<td>0.00</td>
+<td>2201.10</td>
+<td>3</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Socio08 Apellido08</td>
+<td>B</td>
+<td>23.00</td>
+<td>2201.10</td>
+<td>0.00</td>
+<td>2201.10</td>
+<td>3</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Socio14 Apellido14</td>
+<td>B</td>
+<td>—</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Socio03 Apellido03</td>
+<td>C</td>
+<td>25.00</td>
+<td>2213.75</td>
+<td>312.50</td>
+<td>2526.25</td>
+<td>1</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Socio09 Apellido09</td>
+<td>C</td>
+<td>25.00</td>
+<td>2213.75</td>
+<td>312.50</td>
+<td>2526.25</td>
+<td>1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Socio06 Apellido06</td>
+<td>C</td>
+<td>19.00</td>
+<td>1682.45</td>
+<td>237.50</td>
+<td>1919.95</td>
+<td>3</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Socio12 Apellido12</td>
+<td>C</td>
+<td>19.00</td>
+<td>1682.45</td>
+<td>237.50</td>
+<td>1919.95</td>
+<td>3</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Socio15 Apellido15</td>
+<td>C</td>
+<td>—</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="consulta-2">Consulta 2<a class="headerlink" href="#consulta-2" title="Permanent link">&para;</a></h2>
+<p>Terrenos improductivos con evaluacion vigente.</p>
+<table>
+<thead>
+<tr>
+<th>Terreno</th>
+<th>Municipio</th>
+<th>Tipo</th>
+<th>Última Visita</th>
+<th>Técnico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parcela 14</td>
+<td>Chiantla</td>
+<td>B</td>
+<td>2026-03-20</td>
+<td>Carlos Ruiz</td>
+</tr>
+<tr>
+<td>Parcela 15</td>
+<td>Cuilco</td>
+<td>C</td>
+<td>2026-03-20</td>
+<td>Carlos Ruiz</td>
+</tr>
+</tbody>
+</table>
+<h2 id="vista-v_resumen_temporada">Vista <code>v_resumen_temporada</code><a class="headerlink" href="#vista-v_resumen_temporada" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Semana Inicio</th>
+<th>Tipo Café</th>
+<th>Categoría</th>
+<th>Total Recibos</th>
+<th>Quintales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-12-01</td>
+<td>cereza</td>
+<td>socio</td>
+<td>1</td>
+<td>10.50</td>
+</tr>
+<tr>
+<td>2025-12-01</td>
+<td>pergamino_humedo</td>
+<td>socio</td>
+<td>1</td>
+<td>11.50</td>
+</tr>
+<tr>
+<td>2025-12-08</td>
+<td>cereza</td>
+<td>socio</td>
+<td>1</td>
+<td>13.50</td>
+</tr>
+<tr>
+<td>2025-12-08</td>
+<td>pergamino_seco</td>
+<td>socio</td>
+<td>1</td>
+<td>12.50</td>
+</tr>
+<tr>
+<td>2025-12-15</td>
+<td>pergamino_humedo</td>
+<td>socio</td>
+<td>1</td>
+<td>14.50</td>
+</tr>
+<tr>
+<td>2025-12-15</td>
+<td>pergamino_seco</td>
+<td>socio</td>
+<td>1</td>
+<td>9.50</td>
+</tr>
+<tr>
+<td>2025-12-22</td>
+<td>cereza</td>
+<td>socio</td>
+<td>1</td>
+<td>10.50</td>
+</tr>
+<tr>
+<td>2025-12-29</td>
+<td>pergamino_humedo</td>
+<td>socio</td>
+<td>1</td>
+<td>11.50</td>
+</tr>
+<tr>
+<td>2025-12-29</td>
+<td>pergamino_seco</td>
+<td>socio</td>
+<td>1</td>
+<td>12.50</td>
+</tr>
+<tr>
+<td>2026-01-05</td>
+<td>cereza</td>
+<td>socio</td>
+<td>1</td>
+<td>13.50</td>
+</tr>
+<tr>
+<td>2026-01-05</td>
+<td>pergamino_humedo</td>
+<td>socio</td>
+<td>1</td>
+<td>14.50</td>
+</tr>
+<tr>
+<td>2026-01-12</td>
+<td>cereza</td>
+<td>socio</td>
+<td>1</td>
+<td>10.50</td>
+</tr>
+<tr>
+<td>2026-01-12</td>
+<td>pergamino_seco</td>
+<td>socio</td>
+<td>1</td>
+<td>9.50</td>
+</tr>
+<tr>
+<td>2026-01-19</td>
+<td>pergamino_humedo</td>
+<td>externo</td>
+<td>1</td>
+<td>11.50</td>
+</tr>
+<tr>
+<td>2026-01-26</td>
+<td>cereza</td>
+<td>externo</td>
+<td>1</td>
+<td>13.50</td>
+</tr>
+<tr>
+<td>2026-01-26</td>
+<td>pergamino_seco</td>
+<td>externo</td>
+<td>1</td>
+<td>12.50</td>
+</tr>
+<tr>
+<td>2026-02-02</td>
+<td>pergamino_humedo</td>
+<td>externo</td>
+<td>1</td>
+<td>14.50</td>
+</tr>
+<tr>
+<td>2026-02-02</td>
+<td>pergamino_seco</td>
+<td>externo</td>
+<td>1</td>
+<td>9.50</td>
+</tr>
+<tr>
+<td>2026-02-09</td>
+<td>cereza</td>
+<td>socio</td>
+<td>1</td>
+<td>10.50</td>
+</tr>
+<tr>
+<td>2026-02-09</td>
+<td>pergamino_humedo</td>
+<td>socio</td>
+<td>1</td>
+<td>11.50</td>
+</tr>
+<tr>
+<td>2026-02-16</td>
+<td>pergamino_seco</td>
+<td>socio</td>
+<td>1</td>
+<td>12.50</td>
+</tr>
+<tr>
+<td>2026-02-23</td>
+<td>cereza</td>
+<td>socio</td>
+<td>1</td>
+<td>13.50</td>
+</tr>
+<tr>
+<td>2026-02-23</td>
+<td>pergamino_humedo</td>
+<td>socio</td>
+<td>1</td>
+<td>14.50</td>
+</tr>
+<tr>
+<td>2026-03-02</td>
+<td>cereza</td>
+<td>socio</td>
+<td>1</td>
+<td>10.50</td>
+</tr>
+<tr>
+<td>2026-03-02</td>
+<td>pergamino_seco</td>
+<td>socio</td>
+<td>1</td>
+<td>9.50</td>
+</tr>
+<tr>
+<td>2026-03-09</td>
+<td>pergamino_humedo</td>
+<td>socio</td>
+<td>1</td>
+<td>11.50</td>
+</tr>
+<tr>
+<td>2026-03-09</td>
+<td>pergamino_seco</td>
+<td>socio</td>
+<td>1</td>
+<td>12.50</td>
+</tr>
+<tr>
+<td>2026-03-16</td>
+<td>cereza</td>
+<td>socio</td>
+<td>1</td>
+<td>13.50</td>
+</tr>
+<tr>
+<td>2026-03-23</td>
+<td>pergamino_humedo</td>
+<td>socio</td>
+<td>1</td>
+<td>14.50</td>
+</tr>
+<tr>
+<td>2026-03-23</td>
+<td>pergamino_seco</td>
+<td>socio</td>
+<td>1</td>
+<td>9.50</td>
+</tr>
+</tbody>
+</table>
+<h2 id="vista-v_saldo_bodegas">Vista <code>v_saldo_bodegas</code><a class="headerlink" href="#vista-v_saldo_bodegas" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Bodega ID</th>
+<th>Código</th>
+<th>Nombre</th>
+<th>Cooperativa</th>
+<th>Tipo Café</th>
+<th>Clasificación</th>
+<th>Cantidad QQ</th>
+<th>Última Actualización</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>BOD-01</td>
+<td>Bodega Centro 1</td>
+<td>Cooperativa Centro</td>
+<td>cereza</td>
+<td>Extra</td>
+<td>10.00</td>
+<td>2026-05-01 11:25:51</td>
+</tr>
+<tr>
+<td>1</td>
+<td>BOD-01</td>
+<td>Bodega Centro 1</td>
+<td>Cooperativa Centro</td>
+<td>cereza</td>
+<td>Descarte</td>
+<td>31.50</td>
+<td>2026-05-01 11:25:51</td>
+</tr>
+<tr>
+<td>1</td>
+<td>BOD-01</td>
+<td>Bodega Centro 1</td>
+<td>Cooperativa Centro</td>
+<td>pergamino_humedo</td>
+<td>Descarte</td>
+<td>43.50</td>
+<td>2026-05-01 11:25:51</td>
+</tr>
+<tr>
+<td>1</td>
+<td>BOD-01</td>
+<td>Bodega Centro 1</td>
+<td>Cooperativa Centro</td>
+<td>pergamino_seco</td>
+<td>Descarte</td>
+<td>25.00</td>
+<td>2026-05-01 11:25:51</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BOD-02</td>
+<td>Bodega Norte</td>
+<td>Cooperativa Norte</td>
+<td>cereza</td>
+<td>Descarte</td>
+<td>27.00</td>
+<td>2026-05-01 11:25:51</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BOD-02</td>
+<td>Bodega Norte</td>
+<td>Cooperativa Norte</td>
+<td>pergamino_humedo</td>
+<td>Superior</td>
+<td>5.00</td>
+<td>2026-05-01 11:25:51</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BOD-02</td>
+<td>Bodega Norte</td>
+<td>Cooperativa Norte</td>
+<td>pergamino_humedo</td>
+<td>Descarte</td>
+<td>34.50</td>
+<td>2026-05-01 11:25:51</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BOD-02</td>
+<td>Bodega Norte</td>
+<td>Cooperativa Norte</td>
+<td>pergamino_seco</td>
+<td>Descarte</td>
+<td>28.50</td>
+<td>2026-05-01 11:25:51</td>
+</tr>
+<tr>
+<td>3</td>
+<td>BOD-03</td>
+<td>Bodega Sur</td>
+<td>Cooperativa Sur</td>
+<td>cereza</td>
+<td>Descarte</td>
+<td>21.00</td>
+<td>2026-05-01 11:25:51</td>
+</tr>
+<tr>
+<td>3</td>
+<td>BOD-03</td>
+<td>Bodega Sur</td>
+<td>Cooperativa Sur</td>
+<td>pergamino_humedo</td>
+<td>Descarte</td>
+<td>29.00</td>
+<td>2026-05-01 11:25:51</td>
+</tr>
+<tr>
+<td>3</td>
+<td>BOD-03</td>
+<td>Bodega Sur</td>
+<td>Cooperativa Sur</td>
+<td>pergamino_seco</td>
+<td>Segunda</td>
+<td>0.00</td>
+<td>2026-05-01 11:25:51</td>
+</tr>
+<tr>
+<td>3</td>
+<td>BOD-03</td>
+<td>Bodega Sur</td>
+<td>Cooperativa Sur</td>
+<td>pergamino_seco</td>
+<td>Descarte</td>
+<td>37.50</td>
+<td>2026-05-01 11:25:51</td>
+</tr>
+<tr>
+<td>4</td>
+<td>BOD-CENTRAL</td>
+<td>Bodega Central Huehuetenango</td>
+<td>Cooperativa Centro</td>
+<td>cereza</td>
+<td>Extra</td>
+<td>20.00</td>
+<td>2026-05-01 11:25:51</td>
+</tr>
+<tr>
+<td>4</td>
+<td>BOD-CENTRAL</td>
+<td>Bodega Central Huehuetenango</td>
+<td>Cooperativa Centro</td>
+<td>cereza</td>
+<td>Descarte</td>
+<td>40.50</td>
+<td>2026-05-01 11:25:51</td>
+</tr>
+<tr>
+<td>4</td>
+<td>BOD-CENTRAL</td>
+<td>Bodega Central Huehuetenango</td>
+<td>Cooperativa Centro</td>
+<td>pergamino_humedo</td>
+<td>Superior</td>
+<td>95.00</td>
+<td>2026-05-01 11:25:51</td>
+</tr>
+<tr>
+<td>4</td>
+<td>BOD-CENTRAL</td>
+<td>Bodega Central Huehuetenango</td>
+<td>Cooperativa Centro</td>
+<td>pergamino_humedo</td>
+<td>Descarte</td>
+<td>23.00</td>
+<td>2026-05-01 11:25:51</td>
+</tr>
+<tr>
+<td>4</td>
+<td>BOD-CENTRAL</td>
+<td>Bodega Central Huehuetenango</td>
+<td>Cooperativa Centro</td>
+<td>pergamino_seco</td>
+<td>Segunda</td>
+<td>80.00</td>
+<td>2026-05-01 11:25:51</td>
+</tr>
+<tr>
+<td>4</td>
+<td>BOD-CENTRAL</td>
+<td>Bodega Central Huehuetenango</td>
+<td>Cooperativa Centro</td>
+<td>pergamino_seco</td>
+<td>Descarte</td>
+<td>19.00</td>
+<td>2026-05-01 11:25:51</td>
+</tr>
+</tbody>
+</table>
+<h2 id="vista-v_socios_activos_terrenos">Vista <code>v_socios_activos_terrenos</code><a class="headerlink" href="#vista-v_socios_activos_terrenos" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Socio ID</th>
+<th>Productor ID</th>
+<th>Productor</th>
+<th>Tipo</th>
+<th>Cooperativa</th>
+<th>Terrenos Aprobados</th>
+<th>Área Total Cuerdas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>Socio01 Apellido01</td>
+<td>A</td>
+<td>Cooperativa Centro</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>Socio02 Apellido02</td>
+<td>B</td>
+<td>Cooperativa Centro</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>Socio03 Apellido03</td>
+<td>C</td>
+<td>Cooperativa Centro</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4</td>
+<td>Socio04 Apellido04</td>
+<td>A</td>
+<td>Cooperativa Norte</td>
+<td>1</td>
+<td>3.1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>5</td>
+<td>Socio05 Apellido05</td>
+<td>B</td>
+<td>Cooperativa Norte</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>6</td>
+<td>Socio06 Apellido06</td>
+<td>C</td>
+<td>Cooperativa Norte</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>7</td>
+<td>Socio07 Apellido07</td>
+<td>A</td>
+<td>Cooperativa Norte</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>8</td>
+<td>Socio08 Apellido08</td>
+<td>B</td>
+<td>Cooperativa Norte</td>
+<td>1</td>
+<td>2.6</td>
+</tr>
+<tr>
+<td>9</td>
+<td>9</td>
+<td>Socio09 Apellido09</td>
+<td>C</td>
+<td>Cooperativa Sur</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>10</td>
+<td>10</td>
+<td>Socio10 Apellido10</td>
+<td>A</td>
+<td>Cooperativa Sur</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>11</td>
+<td>11</td>
+<td>Socio11 Apellido11</td>
+<td>B</td>
+<td>Cooperativa Sur</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>12</td>
+<td>12</td>
+<td>Socio12 Apellido12</td>
+<td>C</td>
+<td>Cooperativa Sur</td>
+<td>1</td>
+<td>2.05</td>
+</tr>
+<tr>
+<td>13</td>
+<td>13</td>
+<td>Socio13 Apellido13</td>
+<td>A</td>
+<td>Cooperativa Centro</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>14</td>
+<td>14</td>
+<td>Socio14 Apellido14</td>
+<td>B</td>
+<td>Cooperativa Centro</td>
+<td>1</td>
+<td>1.95</td>
+</tr>
+<tr>
+<td>15</td>
+<td>15</td>
+<td>Socio15 Apellido15</td>
+<td>C</td>
+<td>Cooperativa Centro</td>
+<td>1</td>
+<td>1.9</td>
+</tr>
+</tbody>
+</table>
+<h2 id="vista-v_pagos_pendientes">Vista <code>v_pagos_pendientes</code><a class="headerlink" href="#vista-v_pagos_pendientes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Factura ID</th>
+<th>Número</th>
+<th>Fecha</th>
+<th>Recibo</th>
+<th>Productor ID</th>
+<th>Productor</th>
+<th>Monto</th>
+<th>Anticipo</th>
+<th>Saldo</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>FAC-001</td>
+<td>2025-12-01</td>
+<td>REC-001</td>
+<td>1</td>
+<td>Socio01 Apellido01</td>
+<td>1270.50</td>
+<td>0.00</td>
+<td>1270.50</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>2</td>
+<td>FAC-002</td>
+<td>2025-12-05</td>
+<td>REC-002</td>
+<td>2</td>
+<td>Socio02 Apellido02</td>
+<td>1075.25</td>
+<td>0.00</td>
+<td>1075.25</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>3</td>
+<td>FAC-003</td>
+<td>2025-12-09</td>
+<td>REC-003</td>
+<td>3</td>
+<td>Socio03 Apellido03</td>
+<td>1072.50</td>
+<td>0.00</td>
+<td>1072.50</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>4</td>
+<td>FAC-004</td>
+<td>2025-12-13</td>
+<td>REC-004</td>
+<td>4</td>
+<td>Socio04 Apellido04</td>
+<td>1633.50</td>
+<td>0.00</td>
+<td>1633.50</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>5</td>
+<td>FAC-005</td>
+<td>2025-12-17</td>
+<td>REC-005</td>
+<td>5</td>
+<td>Socio05 Apellido05</td>
+<td>1355.75</td>
+<td>0.00</td>
+<td>1355.75</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>6</td>
+<td>FAC-006</td>
+<td>2025-12-21</td>
+<td>REC-006</td>
+<td>6</td>
+<td>Socio06 Apellido06</td>
+<td>815.10</td>
+<td>0.00</td>
+<td>815.10</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>7</td>
+<td>FAC-007</td>
+<td>2025-12-25</td>
+<td>REC-007</td>
+<td>7</td>
+<td>Socio07 Apellido07</td>
+<td>1270.50</td>
+<td>25.00</td>
+<td>1245.50</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>8</td>
+<td>FAC-008</td>
+<td>2025-12-29</td>
+<td>REC-008</td>
+<td>8</td>
+<td>Socio08 Apellido08</td>
+<td>1075.25</td>
+<td>0.00</td>
+<td>1075.25</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>9</td>
+<td>FAC-009</td>
+<td>2026-01-02</td>
+<td>REC-009</td>
+<td>9</td>
+<td>Socio09 Apellido09</td>
+<td>1072.50</td>
+<td>0.00</td>
+<td>1072.50</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>10</td>
+<td>FAC-010</td>
+<td>2026-01-06</td>
+<td>REC-010</td>
+<td>10</td>
+<td>Socio10 Apellido10</td>
+<td>1633.50</td>
+<td>0.00</td>
+<td>1633.50</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>11</td>
+<td>FAC-011</td>
+<td>2026-01-10</td>
+<td>REC-011</td>
+<td>11</td>
+<td>Socio11 Apellido11</td>
+<td>1355.75</td>
+<td>0.00</td>
+<td>1355.75</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>12</td>
+<td>FAC-012</td>
+<td>2026-01-14</td>
+<td>REC-012</td>
+<td>12</td>
+<td>Socio12 Apellido12</td>
+<td>815.10</td>
+<td>0.00</td>
+<td>815.10</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>13</td>
+<td>FAC-013</td>
+<td>2026-01-18</td>
+<td>REC-013</td>
+<td>13</td>
+<td>Socio13 Apellido13</td>
+<td>1270.50</td>
+<td>0.00</td>
+<td>1270.50</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>14</td>
+<td>FAC-014</td>
+<td>2026-01-22</td>
+<td>REC-014</td>
+<td>16</td>
+<td>Externo16 Apellido16</td>
+<td>977.50</td>
+<td>25.00</td>
+<td>952.50</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>15</td>
+<td>FAC-015</td>
+<td>2026-01-26</td>
+<td>REC-015</td>
+<td>17</td>
+<td>Externo17 Apellido17</td>
+<td>975.00</td>
+<td>0.00</td>
+<td>975.00</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>16</td>
+<td>FAC-016</td>
+<td>2026-01-30</td>
+<td>REC-016</td>
+<td>18</td>
+<td>Externo18 Apellido18</td>
+<td>1485.00</td>
+<td>0.00</td>
+<td>1485.00</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>17</td>
+<td>FAC-017</td>
+<td>2026-02-03</td>
+<td>REC-017</td>
+<td>19</td>
+<td>Externo19 Apellido19</td>
+<td>1290.50</td>
+<td>0.00</td>
+<td>1290.50</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>18</td>
+<td>FAC-018</td>
+<td>2026-02-07</td>
+<td>REC-018</td>
+<td>20</td>
+<td>Externo20 Apellido20</td>
+<td>788.50</td>
+<td>0.00</td>
+<td>788.50</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>19</td>
+<td>FAC-019</td>
+<td>2026-02-11</td>
+<td>REC-019</td>
+<td>1</td>
+<td>Socio01 Apellido01</td>
+<td>1351.35</td>
+<td>0.00</td>
+<td>1351.35</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>20</td>
+<td>FAC-020</td>
+<td>2026-02-15</td>
+<td>REC-020</td>
+<td>2</td>
+<td>Socio02 Apellido02</td>
+<td>1125.85</td>
+<td>0.00</td>
+<td>1125.85</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>21</td>
+<td>FAC-021</td>
+<td>2026-02-19</td>
+<td>REC-021</td>
+<td>3</td>
+<td>Socio03 Apellido03</td>
+<td>1141.25</td>
+<td>25.00</td>
+<td>1116.25</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>22</td>
+<td>FAC-022</td>
+<td>2026-02-23</td>
+<td>REC-022</td>
+<td>4</td>
+<td>Socio04 Apellido04</td>
+<td>1737.45</td>
+<td>0.00</td>
+<td>1737.45</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>23</td>
+<td>FAC-023</td>
+<td>2026-02-27</td>
+<td>REC-023</td>
+<td>5</td>
+<td>Socio05 Apellido05</td>
+<td>1419.55</td>
+<td>0.00</td>
+<td>1419.55</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>24</td>
+<td>FAC-024</td>
+<td>2026-03-03</td>
+<td>REC-024</td>
+<td>6</td>
+<td>Socio06 Apellido06</td>
+<td>867.35</td>
+<td>0.00</td>
+<td>867.35</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>25</td>
+<td>FAC-025</td>
+<td>2026-03-07</td>
+<td>REC-025</td>
+<td>7</td>
+<td>Socio07 Apellido07</td>
+<td>1351.35</td>
+<td>0.00</td>
+<td>1351.35</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>26</td>
+<td>FAC-026</td>
+<td>2026-03-11</td>
+<td>REC-026</td>
+<td>8</td>
+<td>Socio08 Apellido08</td>
+<td>1125.85</td>
+<td>0.00</td>
+<td>1125.85</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>27</td>
+<td>FAC-027</td>
+<td>2026-03-15</td>
+<td>REC-027</td>
+<td>9</td>
+<td>Socio09 Apellido09</td>
+<td>1141.25</td>
+<td>0.00</td>
+<td>1141.25</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>28</td>
+<td>FAC-028</td>
+<td>2026-03-19</td>
+<td>REC-028</td>
+<td>10</td>
+<td>Socio10 Apellido10</td>
+<td>1737.45</td>
+<td>25.00</td>
+<td>1712.45</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>29</td>
+<td>FAC-029</td>
+<td>2026-03-23</td>
+<td>REC-029</td>
+<td>11</td>
+<td>Socio11 Apellido11</td>
+<td>1419.55</td>
+<td>0.00</td>
+<td>1419.55</td>
+<td>pendiente</td>
+</tr>
+<tr>
+<td>30</td>
+<td>FAC-030</td>
+<td>2026-03-27</td>
+<td>REC-030</td>
+<td>12</td>
+<td>Socio12 Apellido12</td>
+<td>867.35</td>
+<td>0.00</td>
+<td>867.35</td>
+<td>pendiente</td>
+</tr>
+</tbody>
+</table>
+<h2 id="vista-v_contratos_avance">Vista <code>v_contratos_avance</code><a class="headerlink" href="#vista-v_contratos_avance" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Contrato ID</th>
+<th>Número</th>
+<th>Empresa</th>
+<th>Estado</th>
+<th>Quintales Pactados</th>
+<th>Exportados</th>
+<th>Pendientes</th>
+<th>% Cumplimiento</th>
+<th>Fecha Entrega</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CON-001</td>
+<td>NordCoffee LLC</td>
+<td>vigente</td>
+<td>100.00</td>
+<td>100.00</td>
+<td>0.00</td>
+<td>100.00</td>
+<td>2026-05-20</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CON-002</td>
+<td>AromaTrade GmbH</td>
+<td>vigente</td>
+<td>150.00</td>
+<td>70.00</td>
+<td>80.00</td>
+<td>46.67</td>
+<td>2026-05-25</td>
+</tr>
+</tbody>
+</table>
+<h2 id="vista-v_trazabilidad_lote">Vista <code>v_trazabilidad_lote</code><a class="headerlink" href="#vista-v_trazabilidad_lote" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Lote ID</th>
+<th>Lote Código</th>
+<th>Recibo</th>
+<th>Fecha Recibo</th>
+<th>Productor</th>
+<th>Bodega</th>
+<th>Tipo Café</th>
+<th>Clasificación</th>
+<th>Traslado</th>
+<th>Exportación</th>
+<th>Contrato</th>
+<th>Empresa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>LOT-001</td>
+<td>REC-001</td>
+<td>2025-12-01</td>
+<td>Socio01 Apellido01</td>
+<td>Bodega Centro 1</td>
+<td>cereza</td>
+<td>Extra</td>
+<td>TRA-001</td>
+<td>EXP-003</td>
+<td>CON-002</td>
+<td>AromaTrade GmbH</td>
+</tr>
+<tr>
+<td>2</td>
+<td>LOT-002</td>
+<td>REC-002</td>
+<td>2025-12-05</td>
+<td>Socio02 Apellido02</td>
+<td>Bodega Norte</td>
+<td>pergamino_humedo</td>
+<td>Superior</td>
+<td>TRA-002</td>
+<td>EXP-001</td>
+<td>CON-001</td>
+<td>NordCoffee LLC</td>
+</tr>
+<tr>
+<td>3</td>
+<td>LOT-003</td>
+<td>REC-003</td>
+<td>2025-12-09</td>
+<td>Socio03 Apellido03</td>
+<td>Bodega Sur</td>
+<td>pergamino_seco</td>
+<td>Segunda</td>
+<td>TRA-003</td>
+<td>EXP-003</td>
+<td>CON-002</td>
+<td>AromaTrade GmbH</td>
+</tr>
+<tr>
+<td>4</td>
+<td>LOT-004</td>
+<td>REC-004</td>
+<td>2025-12-13</td>
+<td>Socio04 Apellido04</td>
+<td>Bodega Central Huehuetenango</td>
+<td>cereza</td>
+<td>Tercera</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>5</td>
+<td>LOT-005</td>
+<td>REC-005</td>
+<td>2025-12-17</td>
+<td>Socio05 Apellido05</td>
+<td>Bodega Centro 1</td>
+<td>pergamino_humedo</td>
+<td>Caracol</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6</td>
+<td>LOT-006</td>
+<td>REC-006</td>
+<td>2025-12-21</td>
+<td>Socio06 Apellido06</td>
+<td>Bodega Norte</td>
+<td>pergamino_seco</td>
+<td>Peaberry</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7</td>
+<td>LOT-007</td>
+<td>REC-007</td>
+<td>2025-12-25</td>
+<td>Socio07 Apellido07</td>
+<td>Bodega Sur</td>
+<td>cereza</td>
+<td>Descarte</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>8</td>
+<td>LOT-008</td>
+<td>REC-008</td>
+<td>2025-12-29</td>
+<td>Socio08 Apellido08</td>
+<td>Bodega Central Huehuetenango</td>
+<td>pergamino_humedo</td>
+<td>Extra</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>9</td>
+<td>LOT-009</td>
+<td>REC-009</td>
+<td>2026-01-02</td>
+<td>Socio09 Apellido09</td>
+<td>Bodega Centro 1</td>
+<td>pergamino_seco</td>
+<td>Superior</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10</td>
+<td>LOT-010</td>
+<td>REC-010</td>
+<td>2026-01-06</td>
+<td>Socio10 Apellido10</td>
+<td>Bodega Norte</td>
+<td>cereza</td>
+<td>Segunda</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="vista-v_rendimiento_terrenos">Vista <code>v_rendimiento_terrenos</code><a class="headerlink" href="#vista-v_rendimiento_terrenos" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Terreno ID</th>
+<th>Código</th>
+<th>Nombre</th>
+<th>Municipio</th>
+<th>Productor ID</th>
+<th>Productor</th>
+<th>Café Temporada QQ</th>
+<th>Clasificación</th>
+<th>Especialidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TER-01</td>
+<td>Parcela 01</td>
+<td>Huehuetenango</td>
+<td>1</td>
+<td>Socio01 Apellido01</td>
+<td>21.00</td>
+<td>Extra</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>TER-02</td>
+<td>Parcela 02</td>
+<td>Chiantla</td>
+<td>2</td>
+<td>Socio02 Apellido02</td>
+<td>23.00</td>
+<td>Superior</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>TER-03</td>
+<td>Parcela 03</td>
+<td>Cuilco</td>
+<td>3</td>
+<td>Socio03 Apellido03</td>
+<td>25.00</td>
+<td>Segunda</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>4</td>
+<td>TER-04</td>
+<td>Parcela 04</td>
+<td>La Democracia</td>
+<td>4</td>
+<td>Socio04 Apellido04</td>
+<td>27.00</td>
+<td>Tercera</td>
+<td>No</td>
+</tr>
+<tr>
+<td>5</td>
+<td>TER-05</td>
+<td>Parcela 05</td>
+<td>Huehuetenango</td>
+<td>5</td>
+<td>Socio05 Apellido05</td>
+<td>29.00</td>
+<td>Caracol</td>
+<td>No</td>
+</tr>
+<tr>
+<td>6</td>
+<td>TER-06</td>
+<td>Parcela 06</td>
+<td>Chiantla</td>
+<td>6</td>
+<td>Socio06 Apellido06</td>
+<td>19.00</td>
+<td>Peaberry</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>7</td>
+<td>TER-07</td>
+<td>Parcela 07</td>
+<td>Cuilco</td>
+<td>7</td>
+<td>Socio07 Apellido07</td>
+<td>21.00</td>
+<td>Descarte</td>
+<td>No</td>
+</tr>
+<tr>
+<td>8</td>
+<td>TER-08</td>
+<td>Parcela 08</td>
+<td>La Democracia</td>
+<td>8</td>
+<td>Socio08 Apellido08</td>
+<td>23.00</td>
+<td>Extra</td>
+<td>No</td>
+</tr>
+<tr>
+<td>9</td>
+<td>TER-09</td>
+<td>Parcela 09</td>
+<td>Huehuetenango</td>
+<td>9</td>
+<td>Socio09 Apellido09</td>
+<td>25.00</td>
+<td>Superior</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>10</td>
+<td>TER-10</td>
+<td>Parcela 10</td>
+<td>Chiantla</td>
+<td>10</td>
+<td>Socio10 Apellido10</td>
+<td>27.00</td>
+<td>Segunda</td>
+<td>No</td>
+</tr>
+<tr>
+<td>11</td>
+<td>TER-11</td>
+<td>Parcela 11</td>
+<td>Cuilco</td>
+<td>11</td>
+<td>Socio11 Apellido11</td>
+<td>29.00</td>
+<td>Sin clasificación</td>
+<td>No</td>
+</tr>
+<tr>
+<td>12</td>
+<td>TER-12</td>
+<td>Parcela 12</td>
+<td>La Democracia</td>
+<td>12</td>
+<td>Socio12 Apellido12</td>
+<td>19.00</td>
+<td>Sin clasificación</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>13</td>
+<td>TER-13</td>
+<td>Parcela 13</td>
+<td>Huehuetenango</td>
+<td>13</td>
+<td>Socio13 Apellido13</td>
+<td>10.50</td>
+<td>Sin clasificación</td>
+<td>No</td>
+</tr>
+<tr>
+<td>14</td>
+<td>TER-14</td>
+<td>Parcela 14</td>
+<td>Chiantla</td>
+<td>14</td>
+<td>Socio14 Apellido14</td>
+<td>0</td>
+<td>Sin clasificación</td>
+<td>No</td>
+</tr>
+<tr>
+<td>15</td>
+<td>TER-15</td>
+<td>Parcela 15</td>
+<td>Cuilco</td>
+<td>15</td>
+<td>Socio15 Apellido15</td>
+<td>0</td>
+<td>Sin clasificación</td>
+<td>No</td>
+</tr>
+<tr>
+<td>16</td>
+<td>TER-16</td>
+<td>Parcela 16</td>
+<td>La Democracia</td>
+<td>16</td>
+<td>Externo16 Apellido16</td>
+<td>11.50</td>
+<td>Sin clasificación</td>
+<td>No</td>
+</tr>
+<tr>
+<td>17</td>
+<td>TER-17</td>
+<td>Parcela 17</td>
+<td>Huehuetenango</td>
+<td>17</td>
+<td>Externo17 Apellido17</td>
+<td>12.50</td>
+<td>Sin clasificación</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>18</td>
+<td>TER-18</td>
+<td>Parcela 18</td>
+<td>Chiantla</td>
+<td>18</td>
+<td>Externo18 Apellido18</td>
+<td>13.50</td>
+<td>Sin clasificación</td>
+<td>No</td>
+</tr>
+<tr>
+<td>19</td>
+<td>TER-19</td>
+<td>Parcela 19</td>
+<td>Cuilco</td>
+<td>19</td>
+<td>Externo19 Apellido19</td>
+<td>14.50</td>
+<td>Sin clasificación</td>
+<td>No</td>
+</tr>
+<tr>
+<td>20</td>
+<td>TER-20</td>
+<td>Parcela 20</td>
+<td>La Democracia</td>
+<td>20</td>
+<td>Externo20 Apellido20</td>
+<td>9.50</td>
+<td>Sin clasificación</td>
+<td>Sí</td>
+</tr>
+</tbody>
+</table>
+<h2 id="nota-sobre-consultas-3-10">Nota sobre Consultas 3-10<a class="headerlink" href="#nota-sobre-consultas-3-10" title="Permanent link">&para;</a></h2>
+<p>Las <strong>Consultas 1-10</strong> han sido implementadas y validadas contra la base <code>ofi_cooperativas_practica2</code>. A continuación se incluyen las salidas obtenidas al ejecutar las consultas de análisis (consultas 1-10) y las vistas requeridas.</p>
+<p>-- Consulta 3: Eficiencia del Proceso de Beneficiado (5 filas)</p>
+<table>
+<thead>
+<tr>
+<th>Cooperativa</th>
+<th>Mes</th>
+<th>Año</th>
+<th style="text-align: right;">Lotes Procesados</th>
+<th style="text-align: right;">Promedio Rendimiento (%)</th>
+<th style="text-align: right;">Total QQ Entrada</th>
+<th style="text-align: right;">Total QQ Salida</th>
+<th style="text-align: right;">Merma Total</th>
+<th style="text-align: right;">Rendimiento Global (%)</th>
+<th>Clasificación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cooperativa Centro</td>
+<td>3</td>
+<td>2026</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">82.50</td>
+<td style="text-align: right;">55.00</td>
+<td style="text-align: right;">45.25</td>
+<td style="text-align: right;">9.75</td>
+<td style="text-align: right;">82.27</td>
+<td>Alto</td>
+</tr>
+<tr>
+<td>Cooperativa Norte</td>
+<td>3</td>
+<td>2026</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">75.00</td>
+<td style="text-align: right;">12.50</td>
+<td style="text-align: right;">9.50</td>
+<td style="text-align: right;">3.00</td>
+<td style="text-align: right;">76.00</td>
+<td>Medio</td>
+</tr>
+<tr>
+<td>Cooperativa Sur</td>
+<td>2</td>
+<td>2026</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">68.00</td>
+<td style="text-align: right;">13.50</td>
+<td style="text-align: right;">9.18</td>
+<td style="text-align: right;">4.32</td>
+<td style="text-align: right;">68.00</td>
+<td>Bajo</td>
+</tr>
+<tr>
+<td>Cooperativa Centro</td>
+<td>4</td>
+<td>2026</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">79.00</td>
+<td style="text-align: right;">14.00</td>
+<td style="text-align: right;">11.06</td>
+<td style="text-align: right;">2.94</td>
+<td style="text-align: right;">79.00</td>
+<td>Medio</td>
+</tr>
+<tr>
+<td>Cooperativa Norte</td>
+<td>2</td>
+<td>2026</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">72.00</td>
+<td style="text-align: right;">10.50</td>
+<td style="text-align: right;">7.56</td>
+<td style="text-align: right;">2.94</td>
+<td style="text-align: right;">72.00</td>
+<td>Medio</td>
+</tr>
+</tbody>
+</table>
+<p>-- Consulta 4: Contratos en Riesgo (2 filas)</p>
+<table>
+<thead>
+<tr>
+<th>Número Contrato</th>
+<th>Empresa</th>
+<th>País</th>
+<th style="text-align: right;">Estado</th>
+<th style="text-align: right;">Quintales Pactados</th>
+<th style="text-align: right;">Exportados</th>
+<th style="text-align: right;">Pendientes</th>
+<th style="text-align: right;">% Cumplimiento</th>
+<th style="text-align: right;">Días Restantes</th>
+<th style="text-align: right;">Estado Riesgo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CON-001</td>
+<td>NordCoffee LLC</td>
+<td>EE.UU.</td>
+<td style="text-align: right;">vigente</td>
+<td style="text-align: right;">100.00</td>
+<td style="text-align: right;">100.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">100.00</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">NORMAL</td>
+</tr>
+<tr>
+<td>CON-002</td>
+<td>AromaTrade GmbH</td>
+<td>Alemania</td>
+<td style="text-align: right;">vigente</td>
+<td style="text-align: right;">150.00</td>
+<td style="text-align: right;">70.00</td>
+<td style="text-align: right;">80.00</td>
+<td style="text-align: right;">46.67</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">EN RIESGO</td>
+</tr>
+</tbody>
+</table>
+<p>-- Consulta 5: Comparativa Socios vs Externos por Tipo de Café (3 filas)</p>
+<table>
+<thead>
+<tr>
+<th>Tipo Café</th>
+<th style="text-align: right;">Socios Prom QQ</th>
+<th style="text-align: right;">Socios Precio Prom</th>
+<th style="text-align: right;">Socios Puntaje</th>
+<th style="text-align: right;">Externos Prom QQ</th>
+<th style="text-align: right;">Externos Precio Prom</th>
+<th style="text-align: right;">Externos Puntaje</th>
+<th style="text-align: right;">Diferencia Precio (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cereza</td>
+<td style="text-align: right;">13.50</td>
+<td style="text-align: right;">125.29</td>
+<td style="text-align: right;">83.50</td>
+<td style="text-align: right;">13.50</td>
+<td style="text-align: right;">138.33</td>
+<td style="text-align: right;">82.00</td>
+<td style="text-align: right;">-9.44</td>
+</tr>
+<tr>
+<td>pergamino_humedo</td>
+<td style="text-align: right;">12.00</td>
+<td style="text-align: right;">122.50</td>
+<td style="text-align: right;">82.00</td>
+<td style="text-align: right;">11.50</td>
+<td style="text-align: right;">130.00</td>
+<td style="text-align: right;">81.50</td>
+<td style="text-align: right;">-5.77</td>
+</tr>
+<tr>
+<td>pergamino_seco</td>
+<td style="text-align: right;">11.25</td>
+<td style="text-align: right;">130.12</td>
+<td style="text-align: right;">81.75</td>
+<td style="text-align: right;">12.50</td>
+<td style="text-align: right;">123.92</td>
+<td style="text-align: right;">80.00</td>
+<td style="text-align: right;">5.00</td>
+</tr>
+</tbody>
+</table>
+<p>-- Consulta 6: Trazabilidad Financiera de Cafés de Especialidad (puntaje &gt;= 80) (15 filas)</p>
+<p>Resumen: 15 recibos con puntaje &gt;= 80; bono especialidad aplicado por recibo entre Q118.75 y Q156.25. Ejemplo de filas (por espacio se muestran primeras 6):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Recibo</th>
+<th>Productor</th>
+<th>Terreno</th>
+<th>Municipio</th>
+<th style="text-align: right;">Fecha Recibo</th>
+<th style="text-align: right;">Puntaje</th>
+<th style="text-align: right;">QQ Recibido</th>
+<th style="text-align: right;">Monto Compra Base</th>
+<th style="text-align: right;">Bono Especialidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">REC-003</td>
+<td>Socio03 Apellido03</td>
+<td>Parcela 03</td>
+<td>Cuilco</td>
+<td style="text-align: right;">2025-12-09</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">25.00</td>
+<td style="text-align: right;">2213.75</td>
+<td style="text-align: right;">125.00</td>
+</tr>
+<tr>
+<td style="text-align: right;">REC-007</td>
+<td>Socio07 Apellido07</td>
+<td>Parcela 07</td>
+<td>Cuilco</td>
+<td style="text-align: right;">2025-12-25</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">21.00</td>
+<td style="text-align: right;">1856.25</td>
+<td style="text-align: right;">118.75</td>
+</tr>
+<tr>
+<td style="text-align: right;">REC-010</td>
+<td>Socio10 Apellido10</td>
+<td>Parcela 10</td>
+<td>Chiantla</td>
+<td style="text-align: right;">2026-01-06</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">27.00</td>
+<td style="text-align: right;">2383.50</td>
+<td style="text-align: right;">156.25</td>
+</tr>
+<tr>
+<td style="text-align: right;">REC-012</td>
+<td>Socio12 Apellido12</td>
+<td>Parcela 12</td>
+<td>La Democracia</td>
+<td style="text-align: right;">2026-01-14</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">19.00</td>
+<td style="text-align: right;">1672.45</td>
+<td style="text-align: right;">118.75</td>
+</tr>
+<tr>
+<td style="text-align: right;">REC-020</td>
+<td>Externo17 Apellido17</td>
+<td>Parcela 17</td>
+<td>Huehuetenango</td>
+<td style="text-align: right;">2026-02-15</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">12.50</td>
+<td style="text-align: right;">1062.50</td>
+<td style="text-align: right;">125.00</td>
+</tr>
+<tr>
+<td style="text-align: right;">REC-025</td>
+<td>Socio07 Apellido07</td>
+<td>Parcela 07</td>
+<td>Cuilco</td>
+<td style="text-align: right;">2026-03-07</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">21.00</td>
+<td style="text-align: right;">1856.25</td>
+<td style="text-align: right;">118.75</td>
+</tr>
+</tbody>
+</table>
+<p>-- Consulta 7: Carga Supervisores en Temporada (4 filas)</p>
+<table>
+<thead>
+<tr>
+<th>Supervisor</th>
+<th style="text-align: right;">Bodega</th>
+<th style="text-align: right;">Entregas</th>
+<th style="text-align: right;">Total QQ</th>
+<th style="text-align: right;">Prom QQ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maria Lopez</td>
+<td style="text-align: right;">Bodega Central Huehuetenango</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">75.00</td>
+<td style="text-align: right;">15.00</td>
+</tr>
+<tr>
+<td>Elena Torres</td>
+<td style="text-align: right;">Bodega Norte</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">69.00</td>
+<td style="text-align: right;">17.25</td>
+</tr>
+<tr>
+<td>Carlos Ruiz</td>
+<td style="text-align: right;">Bodega Sur</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">26.50</td>
+<td style="text-align: right;">8.83</td>
+</tr>
+<tr>
+<td>Oscar Velasquez</td>
+<td style="text-align: right;">Bodega Centro 1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">20.50</td>
+<td style="text-align: right;">10.25</td>
+</tr>
+</tbody>
+</table>
+<p>-- Consulta 8: Impacto Variaciones de Precio (6 filas)</p>
+<table>
+<thead>
+<tr>
+<th>Tipo Café</th>
+<th style="text-align: right;">Fecha Cambio</th>
+<th style="text-align: right;">Precio Anterior</th>
+<th style="text-align: right;">Precio Nuevo</th>
+<th style="text-align: right;">Variación (%)</th>
+<th style="text-align: right;">QQ Comprados 30d</th>
+<th style="text-align: right;">Monto Pagado PostCambio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cereza</td>
+<td style="text-align: right;">2026-03-01</td>
+<td style="text-align: right;">120.00</td>
+<td style="text-align: right;">125.00</td>
+<td style="text-align: right;">4.17</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">4375.00</td>
+</tr>
+<tr>
+<td>pergamino_humedo</td>
+<td style="text-align: right;">2026-02-15</td>
+<td style="text-align: right;">118.00</td>
+<td style="text-align: right;">124.50</td>
+<td style="text-align: right;">5.51</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1494.00</td>
+</tr>
+<tr>
+<td>pergamino_seco</td>
+<td style="text-align: right;">2026-02-28</td>
+<td style="text-align: right;">130.00</td>
+<td style="text-align: right;">128.00</td>
+<td style="text-align: right;">-1.54</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1024.00</td>
+</tr>
+<tr>
+<td>cereza</td>
+<td style="text-align: right;">2026-04-05</td>
+<td style="text-align: right;">125.00</td>
+<td style="text-align: right;">130.00</td>
+<td style="text-align: right;">4.00</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td>pergamino_humedo</td>
+<td style="text-align: right;">2026-01-10</td>
+<td style="text-align: right;">115.00</td>
+<td style="text-align: right;">118.00</td>
+<td style="text-align: right;">2.61</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">2596.00</td>
+</tr>
+<tr>
+<td>pergamino_seco</td>
+<td style="text-align: right;">2026-03-20</td>
+<td style="text-align: right;">127.00</td>
+<td style="text-align: right;">131.00</td>
+<td style="text-align: right;">3.15</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">655.00</td>
+</tr>
+</tbody>
+</table>
+<p>-- Consulta 9: Desempeño Agrónomos (3 filas)</p>
+<table>
+<thead>
+<tr>
+<th>Técnico</th>
+<th style="text-align: right;">Evaluaciones</th>
+<th style="text-align: right;">Aprobadas</th>
+<th style="text-align: right;">Tasa Aprobación (%)</th>
+<th style="text-align: right;">Visitas</th>
+<th style="text-align: right;">Terrenos</th>
+<th style="text-align: right;">Total QQ</th>
+<th style="text-align: right;">QQ Especialidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ana Diaz</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">94.44</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">838.00</td>
+<td style="text-align: right;">241.00</td>
+</tr>
+<tr>
+<td>Carlos Ruiz</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">77.78</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">265.00</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td>Oscar Velasquez</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">83.33</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">170.50</td>
+<td style="text-align: right;">88.00</td>
+</tr>
+</tbody>
+</table>
+<p>-- Consulta 10: Reporte Bodega Central (3 filas)</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Mes</th>
+<th style="text-align: right;">Año</th>
+<th style="text-align: right;">QQ Recibidos</th>
+<th style="text-align: right;">QQ Exportados</th>
+<th style="text-align: right;">Saldo Mensual</th>
+<th style="text-align: right;">Saldo Acumulado</th>
+<th>Transportistas</th>
+<th>Empresas Destino</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2026</td>
+<td style="text-align: right;">55.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">55.00</td>
+<td style="text-align: right;">55.00</td>
+<td>Juan Perez</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2026</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">110.00</td>
+<td style="text-align: right;">-110.00</td>
+<td style="text-align: right;">-55.00</td>
+<td>N/A</td>
+<td>NordCoffee LLC</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2026</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">40.00</td>
+<td style="text-align: right;">-40.00</td>
+<td style="text-align: right;">-95.00</td>
+<td>N/A</td>
+<td>AromaTrade GmbH</td>
+</tr>
+</tbody>
+</table>
+<p>-- Resumen final</p>
+<p>Todas las consultas (1-10) y las vistas requeridas han sido ejecutadas y validadas. Para reproducir las consultas, consulte el archivo SQL con todas las consultas: <code>Sql/Consultas_finales.sql</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

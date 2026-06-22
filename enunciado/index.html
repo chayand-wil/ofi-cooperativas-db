@@ -1,0 +1,2028 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentación del proyecto universitario de Bases de Datos 1 - Sistema de gestión para cooperativas cafetaleras">
+      
+      
+        <meta name="author" content="Wilson Chay">
+      
+      
+      
+        <link rel="prev" href="../Enunciado_formateado/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Enunciado Original - OFI Cooperativas - Práctica 2</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="brown" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#practica-2-ofi-cooperativas" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="OFI Cooperativas - Práctica 2" class="md-header__button md-logo" aria-label="OFI Cooperativas - Práctica 2" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OFI Cooperativas - Práctica 2
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Enunciado Original
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="OFI Cooperativas - Práctica 2" class="md-nav__button md-logo" aria-label="OFI Cooperativas - Práctica 2" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    OFI Cooperativas - Práctica 2
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modelo_negocio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de Negocio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentación Técnica
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Documentación Técnica
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../abstraccion_tablas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abstracción de Tablas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mapeo_postgresql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapeo PostgreSQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentacion_tecnica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentación Técnica Completa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consultas y Vistas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Consultas y Vistas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ejemplos_consultas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejemplos de Consultas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../salidas_consultas_y_vistas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Salidas de Consultas y Vistas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pruebas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pruebas_vistas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas de Vistas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pruebas_procedures_triggers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas de Procedures y Triggers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ANALISIS_COBERTURA_REQUERIMIENTOS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Análisis de Cobertura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Enunciado_formateado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enunciado de la Práctica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enunciado Original
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enunciado Original
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#practica-2-ofi-cooperativas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practica 2: OFI Cooperativas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#i-contexto-empresarial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. Contexto Empresarial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-descripcion-de-modulos-del-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. Descripción de Módulos del Sistema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-gestion-de-personal-y-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Gestión de Personal y Roles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1 Gestión de Personal y Roles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#restricciones-especificas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restricciones específicas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-socios-y-productores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Socios y Productores
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 Socios y Productores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#beneficios-para-socios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beneficios para socios
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-terrenos-y-evaluaciones-tecnicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Terrenos y Evaluaciones Técnicas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3 Terrenos y Evaluaciones Técnicas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#atributos-del-terreno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atributos del terreno
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atributos-de-la-evaluacion-tecnica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atributos de la evaluación técnica
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#flujo-de-aprobacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flujo de aprobación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-visitas-tecnicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Visitas Técnicas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4 Visitas Técnicas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#datos-de-la-visita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datos de la visita
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-recepcion-y-compra-de-cafe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Recepción y Compra de Café
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5 Recepción y Compra de Café">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tipos-de-cafe-recibido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipos de café recibido
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#flujo-de-una-entrega" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flujo de una entrega
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#control-de-calidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control de calidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-procesamiento-y-clasificacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Procesamiento y Clasificación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.6 Procesamiento y Clasificación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etapas-del-proceso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Etapas del proceso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-inventario-y-bodegas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 Inventario y Bodegas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.7 Inventario y Bodegas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bodegas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bodegas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inventario-de-cafe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inventario de café
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#traslados-entre-bodegas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Traslados entre bodegas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inventario-de-activos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inventario de activos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#28-exportaciones-y-contratos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8 Exportaciones y Contratos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.8 Exportaciones y Contratos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#registro-de-empresas-extranjeras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registro de empresas extranjeras
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#contratos-de-exportacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contratos de exportación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exportaciones-realizadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exportaciones realizadas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iii-requerimientos-tecnicos-de-diseno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III. Requerimientos Técnicos de Diseño
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-diseno-logico-y-fisico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Diseño Lógico y Físico
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-vistas-requeridas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Vistas Requeridas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33-funciones-escalares" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Funciones Escalares
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#34-procedimientos-almacenados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Procedimientos Almacenados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#35-triggers-requeridos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Triggers Requeridos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iv-casos-de-prueba-y-datos-semilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV. Casos de Prueba y Datos Semilla
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v-consultas-sql-de-analisis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V. Consultas SQL de Análisis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-criterios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VI. Criterios
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#practica-2-ofi-cooperativas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practica 2: OFI Cooperativas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#i-contexto-empresarial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. Contexto Empresarial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-descripcion-de-modulos-del-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. Descripción de Módulos del Sistema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-gestion-de-personal-y-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Gestión de Personal y Roles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1 Gestión de Personal y Roles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#restricciones-especificas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restricciones específicas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-socios-y-productores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Socios y Productores
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 Socios y Productores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#beneficios-para-socios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beneficios para socios
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-terrenos-y-evaluaciones-tecnicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Terrenos y Evaluaciones Técnicas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3 Terrenos y Evaluaciones Técnicas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#atributos-del-terreno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atributos del terreno
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atributos-de-la-evaluacion-tecnica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atributos de la evaluación técnica
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#flujo-de-aprobacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flujo de aprobación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-visitas-tecnicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Visitas Técnicas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4 Visitas Técnicas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#datos-de-la-visita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datos de la visita
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-recepcion-y-compra-de-cafe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Recepción y Compra de Café
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5 Recepción y Compra de Café">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tipos-de-cafe-recibido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipos de café recibido
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#flujo-de-una-entrega" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flujo de una entrega
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#control-de-calidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control de calidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-procesamiento-y-clasificacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Procesamiento y Clasificación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.6 Procesamiento y Clasificación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etapas-del-proceso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Etapas del proceso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-inventario-y-bodegas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 Inventario y Bodegas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.7 Inventario y Bodegas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bodegas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bodegas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inventario-de-cafe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inventario de café
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#traslados-entre-bodegas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Traslados entre bodegas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inventario-de-activos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inventario de activos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#28-exportaciones-y-contratos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8 Exportaciones y Contratos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.8 Exportaciones y Contratos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#registro-de-empresas-extranjeras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registro de empresas extranjeras
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#contratos-de-exportacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contratos de exportación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exportaciones-realizadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exportaciones realizadas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iii-requerimientos-tecnicos-de-diseno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III. Requerimientos Técnicos de Diseño
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-diseno-logico-y-fisico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Diseño Lógico y Físico
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-vistas-requeridas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Vistas Requeridas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33-funciones-escalares" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Funciones Escalares
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#34-procedimientos-almacenados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Procedimientos Almacenados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#35-triggers-requeridos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Triggers Requeridos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iv-casos-de-prueba-y-datos-semilla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV. Casos de Prueba y Datos Semilla
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v-consultas-sql-de-analisis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V. Consultas SQL de Análisis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-criterios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VI. Criterios
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>Enunciado Original</h1>
+
+<h2 id="practica-2-ofi-cooperativas">Practica 2: OFI Cooperativas<a class="headerlink" href="#practica-2-ofi-cooperativas" title="Permanent link">&para;</a></h2>
+<h2 id="i-contexto-empresarial">I. Contexto Empresarial<a class="headerlink" href="#i-contexto-empresarial" title="Permanent link">&para;</a></h2>
+<p>Olam Food Ingredients (OFI) es una empresa global que ofrece soluciones e ingredientes naturales de alta calidad, constituida como entidad independiente del Olam Group en el año 2020. Actualmente es un líder mundial en la provisión de ingredientes alimentarios tales como cacao, café, lácteos, frutos secos y especias.</p>
+<p>OFI opera una red de cooperativas cafetaleras distribuidas en los municipios del departamento de Huehuetenango, Guatemala. Ante la necesidad de ampliar su sistema de información para la temporada de compra diciembre–mayo, se requiere diseñar e implementar un sistema de base de datos relacional que soporte la totalidad de los procesos operativos, contables y logísticos de la organización.</p>
+<p>El sistema resultante debe ser robusto, trazable y auditado. Cada transacción relevante quedará registrada con el usuario responsable, la fecha de ejecución y el estado correspondiente. Toda tabla del modelo debe incluir columnas de auditoría: created_at TIMESTAMP DEFAULT NOW() y updated_at TIMESTAMP.</p>
+<h2 id="ii-descripcion-de-modulos-del-sistema">II. Descripción de Módulos del Sistema<a class="headerlink" href="#ii-descripcion-de-modulos-del-sistema" title="Permanent link">&para;</a></h2>
+<h2 id="21-gestion-de-personal-y-roles">2.1 Gestión de Personal y Roles<a class="headerlink" href="#21-gestion-de-personal-y-roles" title="Permanent link">&para;</a></h2>
+<p>La cooperativa administra una estructura jerárquica de empleados con los siguientes roles definidos: Gerente General, Supervisor, Técnico Agrónomo, Contador, Bodeguero, Transportista, Cargador y Administrador.</p>
+<p>Cada empleado posee los atributos: código interno, nombre completo, número de DPI, NIT, fecha de ingreso, teléfono, dirección, salario base, estado (activo/inactivo) y rol asignado. Un empleado puede tener únicamente un rol activo a la vez; no obstante, el sistema deberá conservar el historial completo de cambios de rol, registrando la fecha de inicio y la fecha de fin de cada asignación.</p>
+<h3 id="restricciones-especificas">Restricciones específicas<a class="headerlink" href="#restricciones-especificas" title="Permanent link">&para;</a></h3>
+<p>• Todo transportista debe tener registrada su licencia de conducir, indicando tipo y número.</p>
+<p>• Todo técnico agrónomo debe tener registrado su número de colegiado activo.</p>
+<p>• El cargo de Gerente General es único; no puede haber más de un registro activo simultáneamente.</p>
+<h2 id="22-socios-y-productores">2.2 Socios y Productores<a class="headerlink" href="#22-socios-y-productores" title="Permanent link">&para;</a></h2>
+<p>La cooperativa adquiere café de dos categorías de personas: socios formales y productores externos (denominados internamente "desconocidos" o “no socios”). Ambas categorías comparten los siguientes datos básicos: nombre completo, DPI, NIT, teléfono, municipio, aldea y fecha de registro en el sistema.</p>
+<p>Los socios poseen adicionalmente: fecha de ingreso como socio, estado de membresía (activo, suspendido, inactivo), tipo de asociación (Tipo A, Tipo B o Tipo C, determinado por evaluación técnica) y elegibilidad para recibir beneficios de la cooperativa.</p>
+<h3 id="beneficios-para-socios">Beneficios para socios<a class="headerlink" href="#beneficios-para-socios" title="Permanent link">&para;</a></h3>
+<p>La cooperativa entrega insumos agrícolas a sus socios durante la época de invierno. Cada entrega de insumos deberá registrar los siguientes datos:</p>
+<p>• Tipo de insumo: insecticida, fungicida, abono orgánico o almácigo (planta en crecimiento).</p>
+<p>• Cantidad y unidad de medida.</p>
+<p>• Fecha de entrega y empleado responsable de la misma.</p>
+<p>• El terreno del socio al que están destinados los insumos.</p>
+<p>El precio de compra de café a socios corresponde al precio base vigente incrementado en un 10%. El precio base se registra por fecha y tipo de café, y puede actualizarse durante el transcurso de la temporada.</p>
+<h2 id="23-terrenos-y-evaluaciones-tecnicas">2.3 Terrenos y Evaluaciones Técnicas<a class="headerlink" href="#23-terrenos-y-evaluaciones-tecnicas" title="Permanent link">&para;</a></h2>
+<p>Previo a la aceptación de un productor como socio, los técnicos agrónomos de OFI realizan una evaluación formal de cada terreno postulado. Un socio puede ser propietario de uno o varios terrenos.</p>
+<h3 id="atributos-del-terreno">Atributos del terreno<a class="headerlink" href="#atributos-del-terreno" title="Permanent link">&para;</a></h3>
+<p>• Nombre o código identificador del terreno.</p>
+<p>• Municipio y aldea donde se ubica.</p>
+<p>• Altitud en metros sobre el nivel del mar.</p>
+<p>• Área estimada expresada en cuerdas.</p>
+<p>• Coordenadas de cada esquinero del terreno (mínimo tres esquineros): se almacenan el número de orden, la coordenada X y la coordenada Y en sistema UTM o GPS decimal. El área definitiva se calculará externamente mediante la fórmula de Gauss-Shoelace; el sistema únicamente almacenará el resultado obtenido.</p>
+<h3 id="atributos-de-la-evaluacion-tecnica">Atributos de la evaluación técnica<a class="headerlink" href="#atributos-de-la-evaluacion-tecnica" title="Permanent link">&para;</a></h3>
+<p>• Técnico agrónomo asignado y fecha de realización.</p>
+<p>• Número de plantas por cuerda de terreno.</p>
+<p>• Edad promedio del cafetal expresada en años.</p>
+<p>• Variedad de café predominante: Bourbon, Caturra, Catuaí, Geisha, Typica u otra.</p>
+<p>• Observaciones sobre tipo de suelo y porcentaje de pendiente.</p>
+<p>• Puntuación técnica en escala de 0 a 100.</p>
+<p>• Registro fotográfico: ruta de archivo o URL de las imágenes.</p>
+<p>• Estado de la evaluación: pendiente, aprobada o rechazada.</p>
+<h3 id="flujo-de-aprobacion">Flujo de aprobación<a class="headerlink" href="#flujo-de-aprobacion" title="Permanent link">&para;</a></h3>
+<p>El técnico agrónomo crea el registro de evaluación, el cual queda en estado pendiente. Un supervisor revisa la evaluación y tiene la facultad de aprobarla o rechazarla, debiendo registrar un comentario justificativo en ambos casos. Únicamente las evaluaciones con estado aprobada permiten asociar el terreno a un socio activo y determinar su tipo de asociación (A, B o C).</p>
+<h2 id="24-visitas-tecnicas">2.4 Visitas Técnicas<a class="headerlink" href="#24-visitas-tecnicas" title="Permanent link">&para;</a></h2>
+<p>El Gerente General de OFI tiene la facultad de agendar visitas técnicas a los terrenos de los socios. Una sola visita puede abarcar uno o varios terrenos.</p>
+<h3 id="datos-de-la-visita">Datos de la visita<a class="headerlink" href="#datos-de-la-visita" title="Permanent link">&para;</a></h3>
+<p>• Técnico agrónomo asignado.</p>
+<p>• Fecha programada y fecha real de ejecución.</p>
+<p>• Lista de terrenos a visitar durante la diligencia.</p>
+<p>• Guía de instrucciones por terreno: tipo de aplicación (fertilización, control de plagas, poda, riego o muestreo de suelo), producto a aplicar, dosis recomendada y observaciones específicas.</p>
+<p>• Estado de la visita: programada, en curso, completada o cancelada.</p>
+<p>• Al completar la visita, el técnico deberá registrar los hallazgos y las actividades realizadas en cada terreno visitado.</p>
+<h2 id="25-recepcion-y-compra-de-cafe">2.5 Recepción y Compra de Café<a class="headerlink" href="#25-recepcion-y-compra-de-cafe" title="Permanent link">&para;</a></h2>
+<p>La recepción y compra de café constituye la operación central del sistema durante la temporada diciembre–mayo.</p>
+<h3 id="tipos-de-cafe-recibido">Tipos de café recibido<a class="headerlink" href="#tipos-de-cafe-recibido" title="Permanent link">&para;</a></h3>
+<p>• Cereza: café con pulpa, recién cortado en campo.</p>
+<p>• Pergamino húmedo: café despulpado pero aún sin secar.</p>
+<p>• Pergamino seco: café listo para ingresar al proceso de beneficiado.</p>
+<h3 id="flujo-de-una-entrega">Flujo de una entrega<a class="headerlink" href="#flujo-de-una-entrega" title="Permanent link">&para;</a></h3>
+<p>1. El bodeguero registra la entrega indicando: fecha, hora, productor (socio o externo), tipo de café y peso bruto en quintales.</p>
+<p>2. El supervisor asigna cargadores al turno de descarga de esa entrega. Por cada cargador se registra la cantidad de sacos descargados y las horas de inicio y fin del turno.</p>
+<p>3. El contador emite una factura de compra con: número correlativo, fecha, datos del productor, quintales netos, precio unitario vigente (con el incremento del 10% si aplica), total a pagar y forma de pago (efectivo o cheque).</p>
+<p>4. Si la forma de pago es cheque, se registran adicionalmente: banco emisor, número de cheque y fecha de emisión.</p>
+<p>5. Si se ha entregado un anticipo previo, se registra el monto anticipado y la fecha, descontándolo del saldo final a liquidar.</p>
+<h3 id="control-de-calidad">Control de calidad<a class="headerlink" href="#control-de-calidad" title="Permanent link">&para;</a></h3>
+<p>Para cada recibo de café se toma una muestra. El técnico o bodeguero responsable registra:</p>
+<p>• Porcentaje de humedad de la muestra.</p>
+<p>• Rendimiento estimado en la conversión de pergamino a café oro.</p>
+<p>• Defectos físicos encontrados en la muestra.</p>
+<p>• Calificación como café de especialidad cuando el puntaje de taza sea igual o superior a 80 puntos en escala SCA. Los lotes que califiquen como especialidad generarán un bono adicional, el cual deberá quedar registrado de forma independiente al valor de la compra base.</p>
+<h2 id="26-procesamiento-y-clasificacion">2.6 Procesamiento y Clasificación<a class="headerlink" href="#26-procesamiento-y-clasificacion" title="Permanent link">&para;</a></h2>
+<p>Una vez recibido el café, este pasa por distintas etapas de procesamiento. Cada etapa debe conservar la trazabilidad completa hacia el lote de origen.</p>
+<h3 id="etapas-del-proceso">Etapas del proceso<a class="headerlink" href="#etapas-del-proceso" title="Permanent link">&para;</a></h3>
+<p>• Beneficiado húmedo: comprende el despulpado, fermentado y lavado del café. Se registra fecha, operador, volumen procesado y merma obtenida.</p>
+<p>• Secado: puede realizarse en patio de secado o mediante máquina secadora. Se registra el método empleado, temperatura si corresponde, días empleados y porcentaje de humedad final alcanzado.</p>
+<p>• Beneficiado seco: proceso de trillado para obtener café oro (café verde). Se registra fecha, operador, quintales de pergamino que ingresan y quintales de café oro resultantes, así como el porcentaje de rendimiento.</p>
+<p>• Clasificación: el café oro se clasifica por tamaño de grano, peso y color. Las clasificaciones disponibles son: Extra, Superior, Segunda, Tercera, Caracol, Peaberry y Descarte. Un mismo lote puede generar registros en múltiples clasificaciones, cada una con su respectiva cantidad en quintales.</p>
+<p>La trazabilidad de cada lote deberá conservarse en su totalidad: terreno de origen, socio que realizó la entrega, fecha de recibo, y evolución a través de cada etapa de procesamiento hasta la exportación final.</p>
+<h2 id="27-inventario-y-bodegas">2.7 Inventario y Bodegas<a class="headerlink" href="#27-inventario-y-bodegas" title="Permanent link">&para;</a></h2>
+<h3 id="bodegas">Bodegas<a class="headerlink" href="#bodegas" title="Permanent link">&para;</a></h3>
+<p>Cada cooperativa dispone de al menos una bodega propia. Adicionalmente existe una bodega central ubicada en un municipio determinado. Los datos de cada bodega comprenden: código, nombre, municipio, capacidad máxima expresada en quintales y bodeguero responsable asignado.</p>
+<h3 id="inventario-de-cafe">Inventario de café<a class="headerlink" href="#inventario-de-cafe" title="Permanent link">&para;</a></h3>
+<p>El sistema mantiene el saldo actualizado de café existente en cada bodega, desglosado por tipo y clasificación. Todo movimiento de inventario —sea entrada por recibo, salida por traslado o salida por exportación— deberá registrarse con: fecha, tipo de movimiento, cantidad en quintales y empleado responsable.</p>
+<h3 id="traslados-entre-bodegas">Traslados entre bodegas<a class="headerlink" href="#traslados-entre-bodegas" title="Permanent link">&para;</a></h3>
+<p>Cuando se traslada café desde la bodega de una cooperativa hacia la bodega central, el sistema debe registrar:</p>
+<p>• Bodega de origen y bodega de destino.</p>
+<p>• Cantidad en quintales y clasificación del café trasladado.</p>
+<p>• Transportista asignado y vehículo utilizado.</p>
+<p>• Fecha de despacho y fecha de recepción.</p>
+<p>• Bodeguero que autoriza el despacho y bodeguero que recibe en destino.</p>
+<p>• Nota contable de respaldo asociada al traslado.</p>
+<h3 id="inventario-de-activos">Inventario de activos<a class="headerlink" href="#inventario-de-activos" title="Permanent link">&para;</a></h3>
+<p>La cooperativa lleva un registro de sus bienes con los siguientes datos: código del activo, descripción, categoría (vehículo, maquinaria, mobiliario, herramienta o infraestructura), fecha de adquisición, valor de compra, estado actual (en uso, en reparación o dado de baja), ubicación dentro de la organización y empleado responsable del bien.</p>
+<h2 id="28-exportaciones-y-contratos">2.8 Exportaciones y Contratos<a class="headerlink" href="#28-exportaciones-y-contratos" title="Permanent link">&para;</a></h2>
+<h3 id="registro-de-empresas-extranjeras">Registro de empresas extranjeras<a class="headerlink" href="#registro-de-empresas-extranjeras" title="Permanent link">&para;</a></h3>
+<p>La cooperativa mantiene un catálogo de las empresas a las cuales exporta café, con los datos: nombre de la empresa, país, ciudad, nombre del contacto, correo electrónico y teléfono.</p>
+<h3 id="contratos-de-exportacion">Contratos de exportación<a class="headerlink" href="#contratos-de-exportacion" title="Permanent link">&para;</a></h3>
+<p>Cada contrato suscrito con una empresa extranjera especifica: número de contrato, fecha de firma, empresa contratante, tipo de café, clasificación, cantidad pactada en quintales, precio acordado por quintal expresado en dólares estadounidenses (USD), fecha estimada de entrega y estado del contrato (vigente, cumplido o cancelado). Un mismo contrato puede contemplar múltiples tipos y clasificaciones de café.</p>
+<h3 id="exportaciones-realizadas">Exportaciones realizadas<a class="headerlink" href="#exportaciones-realizadas" title="Permanent link">&para;</a></h3>
+<p>Cada operación de exportación ejecutada deberá registrar: número de exportación, contrato al que corresponde, fecha de despacho, quintales exportados, transportista, vehículo, número de contenedor, puerto de salida y empleado que autoriza la operación.</p>
+<p>Un contrato podrá cumplirse mediante múltiples exportaciones parciales. El sistema debe controlar en todo momento que la suma acumulada de quintales exportados no exceda la cantidad pactada en el contrato respectivo.</p>
+<h2 id="iii-requerimientos-tecnicos-de-diseno">III. Requerimientos Técnicos de Diseño<a class="headerlink" href="#iii-requerimientos-tecnicos-de-diseno" title="Permanent link">&para;</a></h2>
+<h2 id="31-diseno-logico-y-fisico">3.1 Diseño Lógico y Físico<a class="headerlink" href="#31-diseno-logico-y-fisico" title="Permanent link">&para;</a></h2>
+<p>6. Elaborar el DDL completo (instrucciones CREATE TABLE) observando los siguientes lineamientos:</p>
+<div class="codehilite"><pre><span></span><code>? Tipos de datos apropiados según la naturaleza de cada atributo
+
+? Restricciones declarativas: NOT NULL, UNIQUE, CHECK y DEFAULT en todos los casos que corresponda.
+
+? Definición explícita de todas las claves foráneas (FOREIGN KEY)
+
+Los cuales están definidos en el diagrama de tabla que se le ha compartido.
+</code></pre></div>
+
+<h2 id="32-vistas-requeridas">3.2 Vistas Requeridas<a class="headerlink" href="#32-vistas-requeridas" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Nombre de la vista</th>
+<th>Descripción funcional</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>v_resumen_temporada</td>
+<td>Total de quintales comprados por semana, desglosado por tipo de café y por categoría de productor (socio o externo).</td>
+</tr>
+<tr>
+<td>2</td>
+<td>v_saldo_bodegas</td>
+<td>Saldo actual de café almacenado en cada bodega, organizado por clasificación de grano.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>v_socios_activos_terrenos</td>
+<td>Listado de socios activos indicando el número de terrenos aprobados y el área total acumulada en cuerdas.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>v_pagos_pendientes</td>
+<td>Facturas de compra emitidas que presentan saldo pendiente de liquidación, una vez descontados los anticipos entregados.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>v_contratos_avance</td>
+<td>Por cada contrato vigente: empresa, quintales pactados, quintales ya exportados, quintales pendientes y porcentaje de cumplimiento.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>v_trazabilidad_lote</td>
+<td>Historial completo de un lote identificado por número: recibo, procesamiento, clasificación, traslados y exportación.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>v_rendimiento_terrenos</td>
+<td>Por terreno: total de café entregado en la temporada, clasificaciones obtenidas y registro de si generó café de especialidad.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="33-funciones-escalares">3.3 Funciones Escalares<a class="headerlink" href="#33-funciones-escalares" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fn_precio_compra(p_productor_id, p_tipo_cafe, p_fecha)</td>
+<td>Retorna el precio de compra aplicable: recupera el precio base vigente para el tipo de café en la fecha indicada y aplica el incremento del 10% si el productor es socio activo.</td>
+</tr>
+<tr>
+<td>fn_area_terreno(p_terreno_id)</td>
+<td>Calcula el área del terreno en cuerdas aplicando la fórmula de Gauss-Shoelace sobre las coordenadas de sus esquineros y actualiza el campo de área calculada en el registro correspondiente.</td>
+</tr>
+<tr>
+<td>fn_saldo_contrato(p_contrato_id)</td>
+<td>Retorna la cantidad de quintales pendientes de exportar en un contrato, calculada como la diferencia entre los quintales pactados y los ya exportados.</td>
+</tr>
+<tr>
+<td>fn_clasificar_socio(p_evaluacion_id)</td>
+<td>Determina el tipo de asociación según la puntuación técnica obtenida en la evaluación: Tipo A para puntajes &gt;= 80, Tipo B para puntajes entre 60 y 79, y Tipo C para puntajes inferiores a 60.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="34-procedimientos-almacenados">3.4 Procedimientos Almacenados<a class="headerlink" href="#34-procedimientos-almacenados" title="Permanent link">&para;</a></h2>
+<p>Se deberán implementar los siguientes cinco procedimientos en lenguaje PL/pgSQL:
+| Procedimiento                 | Descripción |
+|------------------------------|-------------|
+| sp_registrar_recibo(...)     | Registra una nueva entrega de café: valida la existencia del productor, determina el precio de compra mediante fn_precio_compra, calcula el monto total, genera la factura y actualiza el inventario de la bodega receptora. Si el lote califica como café de especialidad, genera automáticamente el registro del bono correspondiente. |
+| sp_trasladar_cafe(...)       | Valida la disponibilidad de saldo en la bodega de origen, registra el traslado inter-bodega, actualiza los inventarios de ambas bodegas involucradas y genera el asiento contable de respaldo. |
+| sp_registrar_exportacion(...)| Verifica que los quintales a exportar no excedan el saldo disponible del contrato mediante fn_saldo_contrato, registra la exportación, descuenta el inventario de la bodega central y, si el saldo del contrato llega a cero, actualiza su estado a cumplido. |
+| sp_agendar_visita(...)       | Crea el registro de la visita técnica y asigna los terrenos a visitar con sus respectivas instrucciones de aplicación. Valida que el técnico asignado no tenga otra visita programada en la misma fecha. |
+| sp_aprobar_evaluacion(...)   | Registra la decisión del supervisor sobre una evaluación (aprobación o rechazo), incluyendo el comentario justificativo y la fecha. En caso de aprobación, invoca fn_clasificar_socio para determinar y actualizar el tipo de asociación del terreno evaluado. |</p>
+<h2 id="35-triggers-requeridos">3.5 Triggers Requeridos<a class="headerlink" href="#35-triggers-requeridos" title="Permanent link">&para;</a></h2>
+<p>Se deberán implementar los siguientes siete triggers con la justificación de negocio que motiva cada uno:
+| No. | Nombre                         | Evento / Tabla                          | Lógica de negocio |
+|-----|--------------------------------|------------------------------------------|------------------|
+| 1   | trg_auditoria_empleados        | AFTER UPDATE sobre empleados             | Registra en la tabla de auditoría: usuario de base de datos, fecha y hora de la modificación, nombre del campo modificado, valor anterior y valor nuevo. |
+| 2   | trg_historial_rol              | BEFORE UPDATE sobre empleados            | Detecta cambios en el campo rol_id. Cuando se produce un cambio, cierra el registro activo en historial_roles asignándole fecha_fin = NOW() y crea un nuevo registro con la fecha de inicio del nuevo rol. |
+| 3   | trg_validar_contrato           | BEFORE INSERT sobre exportaciones        | Invoca fn_saldo_contrato para el contrato referenciado. Si el saldo disponible es menor que la cantidad indicada en la nueva exportación, lanza una excepción descriptiva que impide la inserción. |
+| 4   | trg_actualizar_inventario_recibo | AFTER INSERT sobre recibos             | Incrementa automáticamente el saldo de café en la bodega receptora, de acuerdo con el tipo de café y la cantidad en quintales del recibo recién insertado. |
+| 5   | trg_bono_especialidad          | AFTER INSERT sobre control_calidad       | Evalúa si el puntaje de taza registrado es igual o superior a 80. En caso afirmativo, inserta de forma automática un registro en la tabla bonos_especialidad con el monto calculado según la tabla de bonos vigente para la temporada. |
+| 6   | trg_prevent_delete_socio_activo| BEFORE DELETE sobre socios               | Verifica si el socio que se intenta eliminar tiene entregas de café registradas en la temporada activa. De ser así, lanza una excepción descriptiva que impide la eliminación. |
+| 7   | trg_log_precios                | AFTER INSERT OR UPDATE sobre precios_cafe| Registra en la tabla log_precios el precio anterior, el precio nuevo, el usuario que realizó el cambio y la marca de tiempo, con el propósito de mantener un historial completo para auditoría contable. |</p>
+<h2 id="iv-casos-de-prueba-y-datos-semilla">IV. Casos de Prueba y Datos Semilla<a class="headerlink" href="#iv-casos-de-prueba-y-datos-semilla" title="Permanent link">&para;</a></h2>
+<p>El script de base de datos deberá incluir los siguientes conjuntos de datos de prueba, suficientes para verificar el correcto funcionamiento de todas las vistas, funciones, procedimientos y triggers implementados:</p>
+<p>7. Un mínimo de tres cooperativas, cada una con su bodega propia, su bodeguero asignado y su supervisor responsable.</p>
+<p>8. Un mínimo de diez empleados con roles distintos, incluyendo al menos dos técnicos agrónomos con número de colegiado y dos transportistas con licencia de conducir registrada.</p>
+<p>9. Un mínimo de quince socios y cinco productores externos, con sus respectivos terrenos y evaluaciones en distintos estados de aprobación.</p>
+<p>10. Registros de precios de café para los tipos cereza, pergamino húmedo y pergamino seco, correspondientes a la temporada diciembre–mayo.</p>
+<p>11. Un mínimo de treinta recibos de compra distribuidos entre socios y productores externos, con sus controles de calidad asociados, incluyendo al menos cinco lotes calificados como café de especialidad.</p>
+<p>12. Registros completos del proceso de beneficiado y clasificación para un mínimo de diez lotes.</p>
+<p>13. Al menos dos contratos de exportación: uno que se cumpla en una única exportación y otro que se cumpla mediante dos exportaciones parciales.</p>
+<p>14. Al menos tres traslados de café entre bodegas de cooperativa y la bodega central.</p>
+<p>15. Volumen de datos suficiente para que las siete vistas definidas en la sección 3.3 retornen conjuntos de resultados no vacíos.</p>
+<h2 id="v-consultas-sql-de-analisis">V. Consultas SQL de Análisis<a class="headerlink" href="#v-consultas-sql-de-analisis" title="Permanent link">&para;</a></h2>
+<p>El estudiante deberá redactar y ejecutar las siguientes diez consultas de análisis. Cada consulta deberá funcionar correctamente sobre los datos semilla <em>creados/proporcionados</em> y demostrar el uso de al menos dos de los siguientes elementos: JOINs múltiples, subconsultas correlacionadas, funciones de agregación, expresiones CASE, CTEs (WITH) o HAVING con condiciones compuestas.</p>
+<p>1. Ranking de socios por rentabilidad compuesta en la temporada activa: listar todos los socios activos mostrando el total de quintales entregados, el monto bruto pagado (precio base), el monto de bonos por especialidad, el monto total acumulado, y su posición de ranking dentro de su tipo de asociacion (Tipo A, B o C) utilizando RANK() particionada por tipo de asociacion y ordenada por monto total descendente.</p>
+<p>2. Terrenos improductivos con evaluacion vigente: obtener el listado de terrenos con evaluacion aprobada en los ultimos dos anios, con al menos una visita tecnica completada, pero sin ningun recibo en la temporada activa. Incluir: nombre del terreno, municipio, tipo de asociacion del socio, fecha de la ultima visita completada y nombre del tecnico que la realizo.</p>
+<p>3. Eficiencia del beneficiado por cooperativa y mes: para cada cooperativa y mes de la temporada, calcular el promedio del porcentaje de rendimiento pergamino a oro, total de quintales procesados, merma total acumulada, y una columna CASE que clasifique el rendimiento como Alto (&gt;= 80%), Medio (70-79%) o Bajo (&lt; 70%). Ordenar por cooperativa y mes.</p>
+<p>4. Contratos en riesgo con proyeccion de deficit: listar contratos vigentes con fecha de entrega dentro de los proximos 30 dias y avance de exportacion inferior al 60% de los quintales pactados. Mostrar: numero de contrato, empresa, pais, quintales pactados, exportados, pendientes, porcentaje de cumplimiento y dias restantes. Incluir solo contratos con deficit mayor a 50 quintales.</p>
+<p>5. Comparativa de productividad socios vs externos por tipo de cafe: usando una CTE, calcular por separado el promedio de quintales por recibo, precio promedio pagado y puntaje de taza promedio para socios y para externos, agrupado por tipo de cafe. En la consulta principal presentar ambos grupos lado a lado con un JOIN sobre la CTE e incluir la diferencia porcentual en precio promedio entre ambas categorias.</p>
+<p>6. Trazabilidad financiera de lotes de especialidad: para cada lote con puntaje de taza &gt;= 80 en la temporada activa, mostrar: numero de recibo, nombre del productor, terreno de origen, municipio, fecha de recibo, puntaje de taza, monto de compra base, monto del bono, clasificacion final obtenida en beneficiado, y si fue exportado: numero de exportacion, empresa de destino y pais. Para lotes no exportados mostrar NULL en las columnas de exportacion.</p>
+<p>7. Carga laboral de cargadores por bodega: para cada cargador, listar numero de turnos en la temporada activa, total de sacos descargados, promedio de sacos por turno y promedio de horas trabajadas por turno (diferencia hora_fin - hora_inicio). Filtrar cargadores con mas de cinco turnos. Ordenar por total de sacos descendente e incluir la bodega donde opera con mayor frecuencia.</p>
+<p>8. Impacto de variaciones de precio en pagos realizados: usando log_precios, identificar todos los cambios de precio en la temporada activa por tipo de cafe. Para cada cambio calcular precio anterior, precio nuevo, variacion absoluta y variacion porcentual. Cruzar con recibos realizados en el periodo posterior a cada cambio para determinar quintales comprados y monto total pagado bajo esa tarifa. Incluir solo tipos de cafe con al menos dos cambios de precio en la temporada.</p>
+<p>9. Desempeno tecnico de agronomos con impacto en produccion: para cada tecnico activo calcular: numero de evaluaciones realizadas y aprobadas, tasa de aprobacion, visitas completadas, terrenos distintos visitados, total de quintales entregados por terrenos que el tecnico evaluo con aprobacion, y de esos quintales cuantos correspondieron a especialidad. Ordenar por total de quintales en terrenos evaluados de mayor a menor.</p>
+<p>10. Reporte consolidado mensual de la bodega central: para la bodega central construir un reporte mensual con: total de quintales recibidos por traslados (desglosado por clasificacion), total de quintales despachados en exportaciones (desglosado por empresa de destino), saldo teorico acumulado al cierre de cada mes, y el transportista que movio mayor volumen ese mes en traslados y en exportaciones. Incluir solo meses con volumen total movilizado superior a 100 quintales.</p>
+<h2 id="vi-criterios">VI. Criterios<a class="headerlink" href="#vi-criterios" title="Permanent link">&para;</a></h2>
+<p>· Deberá entregar el Archivo DDL.sql, creando las tablas, vistas, funciones, procedimientos y triggers en el mismo archivo.</p>
+<p>· Archivo Inserts.sql con sus datos semilla.</p>
+<p>· Archivo Pruebas.sql (el archivo donde prueba sus vistas, funciones, métodos, triggers, etc.)</p>
+<p>· PDF con análisis de su solución, preferentemente describa la construcción de sus vistas, funciones, métodos y triggers.</p>
+<p>· Debe usar el Motor de base de datos PostgreSQL</p>
+<p>· IMPORTANTE Los ENUMS en las tablas son los siguientes:  </p>
+<p>CREATE TYPE tipo_cafe_enum AS ENUM ('cereza', 'pergamino_humedo', 'pergamino_seco', 'cafe_oro');
+CREATE TYPE clasificacion_cafe_enum AS ENUM ('Extra', 'Superior', 'Segunda', 'Tercera', 'Caracol', 'Peaberry', 'Descarte');
+CREATE TYPE tipo_insumo_enum AS ENUM ('insecticida', 'fungicida', 'abono_organico', 'almacigo');
+CREATE TYPE estado_empleado_enum AS ENUM ('activo', 'inactivo');
+CREATE TYPE estado_membresia_enum AS ENUM ('activo', 'suspendido', 'inactivo');
+CREATE TYPE tipo_asociacion_enum AS ENUM ('A', 'B', 'C');
+CREATE TYPE estado_evaluacion_enum AS ENUM ('pendiente', 'aprobada', 'rechazada');
+CREATE TYPE estado_visita_enum AS ENUM ('programada', 'en_curso', 'completada', 'cancelada');
+CREATE TYPE tipo_aplicacion_enum AS ENUM ('fertilizacion', 'control_plagas', 'poda', 'riego', 'muestreo_suelo');
+CREATE TYPE forma_pago_enum AS ENUM ('efectivo', 'cheque');
+CREATE TYPE estado_factura_enum AS ENUM ('pendiente', 'pagada');
+CREATE TYPE tipo_movimiento_enum AS ENUM ('entrada_recibo', 'salida_traslado', 'entrada_traslado', 'salida_exportacion');
+CREATE TYPE estado_traslado_enum AS ENUM ('en_transito', 'recibido', 'cancelado');
+CREATE TYPE estado_contrato_enum AS ENUM ('vigente', 'cumplido', 'cancelado');
+CREATE TYPE categoria_activo_enum AS ENUM ('vehiculo', 'maquinaria', 'mobiliario', 'herramienta', 'infraestructura');
+CREATE TYPE estado_activo_enum AS ENUM ('en_uso', 'en_reparacion', 'dado_de_baja');
+CREATE TYPE metodo_secado_enum AS ENUM ('patio', 'maquina');</p>
+<p>· Ejemplo de uso:<br />
+CREATE TABLE tipos_cafe (
+    id SERIAL PRIMARY KEY,
+    nombre tipo_cafe_enum NOT NULL UNIQUE,
+    descripcion VARCHAR(255),
+    created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+);</p>
+<p><em>guiarse en el diagrama de tablas por el dominio de las columnas de tipo ENUM, y asociarla con los bloques creados.</em></p>
+<p><strong>tipos_cafe</strong></p>
+<ul>
+<li>id INT</li>
+<li>nombre ENUM(...)</li>
+<li>descripcion VARCHAR(255)</li>
+<li>created_at DATETIME</li>
+<li>updated_at DATETIME</li>
+</ul>
+<p>· En la tabla Municipio el Departamento es VARCHAR(100) ya que solo presiden en el departamento de Huehuetenango por lo tanto debe quedar como DEFAULT 'Huehuetenango'</p>
+<p>· Los IDs en PostgreSQL van como SERIAL indicando que son incrementables, todos aquellos que no sean ids deben ser respetados en el diagrama de tablas.</p>
+<p>· Las fechas con hora son guardadas como TIMESTAMP que en MYSQL es el DATETIME</p>
+<p>· Las fechas sin hora se guardan como DATE</p>
+<p>· <em>Tomar las demás consideraciones del diagrama de tablas al lenguaje POSTGRESQL.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

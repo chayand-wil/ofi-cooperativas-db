@@ -1,0 +1,2230 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentación del proyecto universitario de Bases de Datos 1 - Sistema de gestión para cooperativas cafetaleras">
+      
+      
+        <meta name="author" content="Wilson Chay">
+      
+      
+      
+        <link rel="prev" href="../pruebas_procedures_triggers/">
+      
+      
+        <link rel="next" href="../Enunciado_formateado/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Análisis de Cobertura - OFI Cooperativas - Práctica 2</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="brown" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#analisis-de-cobertura-requerimientos-tecnicos-vs-mapeo-fisico" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="OFI Cooperativas - Práctica 2" class="md-header__button md-logo" aria-label="OFI Cooperativas - Práctica 2" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OFI Cooperativas - Práctica 2
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Análisis de Cobertura
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="OFI Cooperativas - Práctica 2" class="md-nav__button md-logo" aria-label="OFI Cooperativas - Práctica 2" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    OFI Cooperativas - Práctica 2
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modelo_negocio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelo de Negocio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentación Técnica
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Documentación Técnica
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../abstraccion_tablas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abstracción de Tablas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mapeo_postgresql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapeo PostgreSQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentacion_tecnica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentación Técnica Completa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consultas y Vistas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Consultas y Vistas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ejemplos_consultas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejemplos de Consultas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../salidas_consultas_y_vistas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Salidas de Consultas y Vistas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pruebas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pruebas_vistas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas de Vistas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pruebas_procedures_triggers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas de Procedures y Triggers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Análisis de Cobertura
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Análisis de Cobertura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#i-resumen-ejecutivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. RESUMEN EJECUTIVO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-analisis-por-seccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. ANÁLISIS POR SECCIÓN
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II. ANÁLISIS POR SECCIÓN">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-enums-tipos-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 ENUMS (Tipos de Datos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-tablas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 TABLAS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-indices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 ÍNDICES
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-vistas-requeridas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 VISTAS REQUERIDAS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-funciones-escalares" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 FUNCIONES ESCALARES
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-procedimientos-almacenados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 PROCEDIMIENTOS ALMACENADOS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-triggers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 TRIGGERS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iii-matriz-de-dependencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III. MATRIZ DE DEPENDENCIAS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="III. MATRIZ DE DEPENDENCIAS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dependencias-criticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencias Críticas:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iv-impacto-de-las-omisiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV. IMPACTO DE LAS OMISIONES
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IV. IMPACTO DE LAS OMISIONES">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-funcionalidad-operacional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Funcionalidad Operacional
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-integridad-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Integridad de Datos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v-plan-de-accion-recomendado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V. PLAN DE ACCIÓN RECOMENDADO
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="V. PLAN DE ACCIÓN RECOMENDADO">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fase-1-critica-implementacion-obligatoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 1: CRÍTICA (Implementación obligatoria)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-2-importante-auditoria-y-reportes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 2: IMPORTANTE (Auditoría y reportes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-3-datos-de-prueba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 3: DATOS DE PRUEBA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-4-validacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 4: VALIDACIÓN
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-resumen-de-archivos-generados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VI. RESUMEN DE ARCHIVOS GENERADOS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vii-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VII. CONCLUSIÓN
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Enunciado_formateado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enunciado de la Práctica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../enunciado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enunciado Original
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#i-resumen-ejecutivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. RESUMEN EJECUTIVO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-analisis-por-seccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. ANÁLISIS POR SECCIÓN
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II. ANÁLISIS POR SECCIÓN">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-enums-tipos-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 ENUMS (Tipos de Datos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-tablas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 TABLAS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-indices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 ÍNDICES
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-vistas-requeridas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 VISTAS REQUERIDAS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-funciones-escalares" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 FUNCIONES ESCALARES
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-procedimientos-almacenados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 PROCEDIMIENTOS ALMACENADOS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-triggers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 TRIGGERS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iii-matriz-de-dependencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III. MATRIZ DE DEPENDENCIAS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="III. MATRIZ DE DEPENDENCIAS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dependencias-criticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencias Críticas:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iv-impacto-de-las-omisiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV. IMPACTO DE LAS OMISIONES
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IV. IMPACTO DE LAS OMISIONES">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-funcionalidad-operacional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Funcionalidad Operacional
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-integridad-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Integridad de Datos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v-plan-de-accion-recomendado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V. PLAN DE ACCIÓN RECOMENDADO
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="V. PLAN DE ACCIÓN RECOMENDADO">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fase-1-critica-implementacion-obligatoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 1: CRÍTICA (Implementación obligatoria)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-2-importante-auditoria-y-reportes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 2: IMPORTANTE (Auditoría y reportes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-3-datos-de-prueba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 3: DATOS DE PRUEBA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-4-validacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 4: VALIDACIÓN
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-resumen-de-archivos-generados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VI. RESUMEN DE ARCHIVOS GENERADOS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vii-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VII. CONCLUSIÓN
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="analisis-de-cobertura-requerimientos-tecnicos-vs-mapeo-fisico">Análisis de Cobertura - Requerimientos Técnicos vs. Mapeo Físico<a class="headerlink" href="#analisis-de-cobertura-requerimientos-tecnicos-vs-mapeo-fisico" title="Permanent link">&para;</a></h1>
+<p><strong>Fecha de análisis:</strong> 1 de mayo de 2026<br />
+<strong>Proyecto:</strong> OFI Cooperativas - Práctica 2<br />
+<strong>Documento de referencia:</strong> Enunciado_formateado.md  </p>
+<hr />
+<h2 id="i-resumen-ejecutivo">I. RESUMEN EJECUTIVO<a class="headerlink" href="#i-resumen-ejecutivo" title="Permanent link">&para;</a></h2>
+<p>El archivo <code>mapeo_postgresql.sql</code> implementa la <strong>estructura base</strong> del sistema, pero <strong>está incompleto</strong> en términos de objetos de base de datos avanzados requeridos por el enunciado. Se han completado correctamente:</p>
+<ul>
+<li>✅ <strong>17 Tipos ENUM</strong> (100%)</li>
+<li>✅ <strong>43 Tablas</strong> (100%)</li>
+<li>✅ <strong>24 Índices</strong> (100%)</li>
+</ul>
+<p><strong>Falta implementar:</strong>
+- ❌ <strong>7 Vistas</strong> (0%)
+- ❌ <strong>4 Funciones Escalares</strong> (0%)
+- ❌ <strong>5 Procedimientos Almacenados</strong> (0%)
+- ❌ <strong>7 Triggers</strong> (0%)</p>
+<p><strong>Cobertura total:</strong> ~43% (estructura de datos); ~0% (lógica de negocio)</p>
+<hr />
+<h2 id="ii-analisis-por-seccion">II. ANÁLISIS POR SECCIÓN<a class="headerlink" href="#ii-analisis-por-seccion" title="Permanent link">&para;</a></h2>
+<h3 id="21-enums-tipos-de-datos">2.1 ENUMS (Tipos de Datos)<a class="headerlink" href="#21-enums-tipos-de-datos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Tipo Enum</th>
+<th>Estado</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>tipo_cafe_enum</code></td>
+<td>✅ Implementado</td>
+<td>(cereza, pergamino_humedo, pergamino_seco, cafe_oro)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>clasificacion_cafe_enum</code></td>
+<td>✅ Implementado</td>
+<td>(Extra, Superior, Segunda, Tercera, Caracol, Peaberry, Descarte)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>tipo_insumo_enum</code></td>
+<td>✅ Implementado</td>
+<td>(insecticida, fungicida, abono_organico, almacigo)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>estado_empleado_enum</code></td>
+<td>✅ Implementado</td>
+<td>(activo, inactivo)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>estado_membresia_enum</code></td>
+<td>✅ Implementado</td>
+<td>(activo, suspendido, inactivo)</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>tipo_asociacion_enum</code></td>
+<td>✅ Implementado</td>
+<td>(A, B, C)</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>estado_evaluacion_enum</code></td>
+<td>✅ Implementado</td>
+<td>(pendiente, aprobada, rechazada)</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>estado_visita_enum</code></td>
+<td>✅ Implementado</td>
+<td>(programada, en_curso, completada, cancelada)</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>tipo_aplicacion_enum</code></td>
+<td>✅ Implementado</td>
+<td>(fertilizacion, control_plagas, poda, riego, muestreo_suelo)</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>forma_pago_enum</code></td>
+<td>✅ Implementado</td>
+<td>(efectivo, cheque)</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>estado_factura_enum</code></td>
+<td>✅ Implementado</td>
+<td>(pendiente, pagada)</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>tipo_movimiento_enum</code></td>
+<td>✅ Implementado</td>
+<td>(entrada_recibo, salida_traslado, entrada_traslado, salida_exportacion)</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>estado_traslado_enum</code></td>
+<td>✅ Implementado</td>
+<td>(en_transito, recibido, cancelado)</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>estado_contrato_enum</code></td>
+<td>✅ Implementado</td>
+<td>(vigente, cumplido, cancelado)</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>categoria_activo_enum</code></td>
+<td>✅ Implementado</td>
+<td>(vehiculo, maquinaria, mobiliario, herramienta, infraestructura)</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>estado_activo_enum</code></td>
+<td>✅ Implementado</td>
+<td>(en_uso, en_reparacion, dado_de_baja)</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>metodo_secado_enum</code></td>
+<td>✅ Implementado</td>
+<td>(patio, maquina)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cobertura:</strong> 17/17 (100%) ✅</p>
+<hr />
+<h3 id="22-tablas">2.2 TABLAS<a class="headerlink" href="#22-tablas" title="Permanent link">&para;</a></h3>
+<p>Todas las tablas necesarias están definidas correctamente:</p>
+<table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Tablas</th>
+<th>Cantidad</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Catálogos</td>
+<td>municipios, roles, tipos_cafe, clasificaciones_cafe, tipos_insumo, variedades_cafe, empresas_extranjeras, bonos_especialidad_config</td>
+<td>8</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Estructura Organizacional</td>
+<td>cooperativas, bodegas</td>
+<td>2</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Personas</td>
+<td>productores, empleados, socios</td>
+<td>3</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Auditoría</td>
+<td>historial_roles, auditoria_empleados</td>
+<td>2</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Terrenos y Evaluaciones</td>
+<td>terrenos, esquineros_terreno, evaluaciones_tecnicas, entregas_insumos</td>
+<td>4</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Visitas Técnicas</td>
+<td>visitas_tecnicas, visita_terrenos</td>
+<td>2</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Recepción y Calidad</td>
+<td>recibos, turnos_descarga, control_calidad, facturas_compra, bonos_especialidad</td>
+<td>5</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Procesamiento</td>
+<td>lotes_procesamiento, beneficiado_humedo, secado, beneficiado_seco, clasificaciones_lote</td>
+<td>5</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Inventario</td>
+<td>inventario_cafe, movimientos_inventario</td>
+<td>2</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Activos y Traslados</td>
+<td>activos, traslados</td>
+<td>2</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Exportación</td>
+<td>contratos_exportacion, contrato_detalle, exportaciones</td>
+<td>3</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Precios</td>
+<td>precios_cafe, log_precios</td>
+<td>2</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cobertura:</strong> 43/43 tablas (100%) ✅</p>
+<hr />
+<h3 id="23-indices">2.3 ÍNDICES<a class="headerlink" href="#23-indices" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Índice</th>
+<th>Tabla</th>
+<th>Campo(s)</th>
+<th>Justificación</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>idx_cooperativas_municipio</td>
+<td>cooperativas</td>
+<td>municipio_id</td>
+<td>Foreign key frecuentemente consultada</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_productores_municipio</td>
+<td>productores</td>
+<td>municipio_id</td>
+<td>FK; búsquedas por municipio</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_empleados_cooperativa</td>
+<td>empleados</td>
+<td>cooperativa_id</td>
+<td>FK; joins frecuentes</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_empleados_rol</td>
+<td>empleados</td>
+<td>rol_id</td>
+<td>FK; filtrado por rol</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_socios_productor</td>
+<td>socios</td>
+<td>productor_id</td>
+<td>FK; integridad referencial</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_socios_cooperativa</td>
+<td>socios</td>
+<td>cooperativa_id</td>
+<td>FK; consultas por cooperativa</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_terrenos_productor</td>
+<td>terrenos</td>
+<td>productor_id</td>
+<td>FK; asociación de terrenos</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_terrenos_municipio</td>
+<td>terrenos</td>
+<td>municipio_id</td>
+<td>FK; localización</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_evaluaciones_terreno</td>
+<td>evaluaciones_tecnicas</td>
+<td>terreno_id</td>
+<td>FK; trazabilidad</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_evaluaciones_estado</td>
+<td>evaluaciones_tecnicas</td>
+<td>estado</td>
+<td>WHERE estado='aprobada'</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_recibos_bodega</td>
+<td>recibos</td>
+<td>bodega_id</td>
+<td>FK; inventario</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_recibos_productor</td>
+<td>recibos</td>
+<td>productor_id</td>
+<td>FK; historial productor</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_recibos_fecha</td>
+<td>recibos</td>
+<td>fecha_recibo</td>
+<td>Rangos temporales (temporada)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_control_calidad_recibo</td>
+<td>control_calidad</td>
+<td>recibo_id</td>
+<td>FK; validación 1:1</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_facturas_recibo</td>
+<td>facturas_compra</td>
+<td>recibo_id</td>
+<td>FK; auditoría contable</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_facturas_estado</td>
+<td>facturas_compra</td>
+<td>estado</td>
+<td>WHERE estado='pendiente'</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_inventario_bodega</td>
+<td>inventario_cafe</td>
+<td>bodega_id</td>
+<td>FK; consultas por bodega</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_traslados_origen</td>
+<td>traslados</td>
+<td>bodega_origen_id</td>
+<td>FK; trazabilidad</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_traslados_destino</td>
+<td>traslados</td>
+<td>bodega_destino_id</td>
+<td>FK; trazabilidad</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_traslados_estado</td>
+<td>traslados</td>
+<td>estado</td>
+<td>WHERE estado='en_transito'</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_exportaciones_contrato</td>
+<td>exportaciones</td>
+<td>contrato_id</td>
+<td>FK; cumplimiento de contrato</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_contratos_estado</td>
+<td>contratos_exportacion</td>
+<td>estado</td>
+<td>WHERE estado='vigente'</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_precios_cafe</td>
+<td>precios_cafe</td>
+<td>tipo_cafe_id</td>
+<td>FK; búsquedas por tipo</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>idx_precios_vigencia</td>
+<td>precios_cafe</td>
+<td>fecha_vigencia</td>
+<td>Rangos temporales</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cobertura:</strong> 24/24 (100%) ✅</p>
+<hr />
+<h3 id="24-vistas-requeridas">2.4 VISTAS REQUERIDAS<a class="headerlink" href="#24-vistas-requeridas" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Nombre Vista</th>
+<th>Descripción Requerida</th>
+<th>Tablas Necesarias</th>
+<th>Estado</th>
+<th>Prioridad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>v_resumen_temporada</code></td>
+<td>Total quintales/semana por tipo café y categoría productor</td>
+<td>recibos, productores, socios, tipos_cafe</td>
+<td>❌ NO EXISTE</td>
+<td>ALTA</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>v_saldo_bodegas</code></td>
+<td>Saldo café en cada bodega por clasificación</td>
+<td>inventario_cafe, bodegas, clasificaciones_cafe</td>
+<td>❌ NO EXISTE</td>
+<td>ALTA</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>v_socios_activos_terrenos</code></td>
+<td>Socios activos con conteo terrenos y área acumulada</td>
+<td>socios, terrenos, productores, evaluaciones_tecnicas</td>
+<td>❌ NO EXISTE</td>
+<td>ALTA</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>v_pagos_pendientes</code></td>
+<td>Facturas con saldo pendiente (descontando anticipos)</td>
+<td>facturas_compra, recibos</td>
+<td>❌ NO EXISTE</td>
+<td>ALTA</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>v_contratos_avance</code></td>
+<td>Por contrato: empresa, quintales pactados, exportados, pendientes, %</td>
+<td>contratos_exportacion, exportaciones, empresas_extranjeras</td>
+<td>❌ NO EXISTE</td>
+<td>ALTA</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>v_trazabilidad_lote</code></td>
+<td>Historial lote: recibo, procesamiento, clasificación, traslados, exportación</td>
+<td>lotes_procesamiento, beneficiado_humedo, secado, beneficiado_seco, clasificaciones_lote, traslados, exportaciones, recibos</td>
+<td>❌ NO EXISTE</td>
+<td>MEDIA</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>v_rendimiento_terrenos</code></td>
+<td>Por terreno: total café, clasificaciones, si generó especialidad</td>
+<td>terrenos, recibos, beneficiado_seco, clasificaciones_lote, control_calidad</td>
+<td>❌ NO EXISTE</td>
+<td>MEDIA</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cobertura:</strong> 0/7 vistas (0%) ❌</p>
+<p><strong>Impacto:</strong> Sin estas vistas, los reportes operacionales y analíticos descritos en el enunciado no funcionarán.</p>
+<hr />
+<h3 id="25-funciones-escalares">2.5 FUNCIONES ESCALARES<a class="headerlink" href="#25-funciones-escalares" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Función</th>
+<th>Parámetros</th>
+<th>Retorna</th>
+<th>Lógica</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>fn_precio_compra</code></td>
+<td>(p_productor_id, p_tipo_cafe, p_fecha)</td>
+<td>DECIMAL</td>
+<td>Precio base + 10% si es socio activo</td>
+<td>❌ NO EXISTE</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>fn_area_terreno</code></td>
+<td>(p_terreno_id)</td>
+<td>DECIMAL</td>
+<td>Gauss-Shoelace sobre esquineros; UPDATE area_calculada</td>
+<td>❌ NO EXISTE</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>fn_saldo_contrato</code></td>
+<td>(p_contrato_id)</td>
+<td>DECIMAL</td>
+<td>(quintales_pactados - SUM exportados)</td>
+<td>❌ NO EXISTE</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>fn_clasificar_socio</code></td>
+<td>(p_evaluacion_id)</td>
+<td>tipo_asociacion_enum</td>
+<td>A (≥80), B (60-79), C (&lt;60)</td>
+<td>❌ NO EXISTE</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cobertura:</strong> 0/4 funciones (0%) ❌</p>
+<p><strong>Impacto crítico:</strong> 
+- Sin <code>fn_precio_compra</code>, el cálculo automático de facturas falla
+- Sin <code>fn_saldo_contrato</code>, los triggers de exportación no pueden validar
+- Sin <code>fn_clasificar_socio</code>, no se puede asignar tipo de asociación automáticamente</p>
+<hr />
+<h3 id="26-procedimientos-almacenados">2.6 PROCEDIMIENTOS ALMACENADOS<a class="headerlink" href="#26-procedimientos-almacenados" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Procedimiento</th>
+<th>Parámetros (aprox.)</th>
+<th>Responsabilidad</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>sp_registrar_recibo</code></td>
+<td>(bodega_id, productor_id, bodeguero_id, tipo_cafe_id, peso_bruto_qq, ...)</td>
+<td>Insertar recibo, factura, inventario, bono si especialidad</td>
+<td>❌ NO EXISTE</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>sp_trasladar_cafe</code></td>
+<td>(bodega_origen_id, bodega_destino_id, clasificacion_id, cantidad_qq, transportista_id, vehiculo_id, ...)</td>
+<td>Validar saldo, registrar traslado, actualizar inventarios (origen y destino)</td>
+<td>❌ NO EXISTE</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>sp_registrar_exportacion</code></td>
+<td>(contrato_id, bodega_origen_id, transportista_id, vehiculo_id, quintales_exportados, ...)</td>
+<td>Validar contrato, registrar exportación, descontar inventario, actualizar estado contrato</td>
+<td>❌ NO EXISTE</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>sp_agendar_visita</code></td>
+<td>(gerente_id, tecnico_id, fecha_programada, terreno_ids[], ...)</td>
+<td>Crear visita técnica, validar técnico disponible, asignar terrenos</td>
+<td>❌ NO EXISTE</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>sp_aprobar_evaluacion</code></td>
+<td>(evaluacion_id, supervisor_id, estado, comentario, fecha_decision)</td>
+<td>Registrar decisión supervisor, clasificar socio si aprobada</td>
+<td>❌ NO EXISTE</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cobertura:</strong> 0/5 procedimientos (0%) ❌</p>
+<p><strong>Impacto crítico:</strong>
+- Sin estos procedimientos, los flujos operacionales complejos no están automatizados
+- Se requiere lógica PL/pgSQL para validaciones y actualizaciones en cascada</p>
+<hr />
+<h3 id="27-triggers">2.7 TRIGGERS<a class="headerlink" href="#27-triggers" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Trigger</th>
+<th>Tabla/Evento</th>
+<th>Lógica de Negocio</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>trg_auditoria_empleados</code></td>
+<td>AFTER UPDATE empleados</td>
+<td>Registrar en auditoria_empleados (campo, valor_ant, valor_nuevo, usuario, timestamp)</td>
+<td>❌ NO EXISTE</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>trg_historial_rol</code></td>
+<td>BEFORE UPDATE empleados (rol_id)</td>
+<td>Cerrar registro activo en historial_roles, crear nuevo registro</td>
+<td>❌ NO EXISTE</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>trg_validar_contrato</code></td>
+<td>BEFORE INSERT exportaciones</td>
+<td>Validar fn_saldo_contrato &gt;= cantidad_a_exportar</td>
+<td>❌ NO EXISTE</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>trg_actualizar_inventario_recibo</code></td>
+<td>AFTER INSERT recibos</td>
+<td>Incrementar inventario_cafe (bodega_id, tipo_cafe_id, cantidad_qq)</td>
+<td>❌ NO EXISTE</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>trg_bono_especialidad</code></td>
+<td>AFTER INSERT control_calidad</td>
+<td>Si puntaje_taza ≥ 80, insertar bonos_especialidad automáticamente</td>
+<td>❌ NO EXISTE</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>trg_prevent_delete_socio_activo</code></td>
+<td>BEFORE DELETE socios</td>
+<td>Validar que socio no tenga recibos en temporada activa</td>
+<td>❌ NO EXISTE</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>trg_log_precios</code></td>
+<td>AFTER INSERT OR UPDATE precios_cafe</td>
+<td>Registrar precio anterior/nuevo en log_precios</td>
+<td>❌ NO EXISTE</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cobertura:</strong> 0/7 triggers (0%) ❌</p>
+<p><strong>Impacto crítico:</strong>
+- Sin triggers de auditoría y historial, falta trazabilidad completa de cambios
+- Sin triggers de inventario, el saldo de bodegas no se actualiza automáticamente
+- Sin trigger de bonos, lotes de especialidad no generan bonificación automáticamente</p>
+<hr />
+<h2 id="iii-matriz-de-dependencias">III. MATRIZ DE DEPENDENCIAS<a class="headerlink" href="#iii-matriz-de-dependencias" title="Permanent link">&para;</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="k">Proc</span><span class="nv">edimientos</span><span class="w"> </span><span class="nv">y</span><span class="w"> </span><span class="nv">Triggers</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="nv">Funciones</span><span class="w"> </span><span class="nv">Escalares</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="nv">Tablas</span><span class="w"> </span><span class="err">✅</span><span class="w"> </span>
+<span class="w">                                                    </span><span class="err">↓</span>
+<span class="w">                                              </span><span class="nf">Vistas</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="nv">Reportes</span>
+</code></pre></div>
+
+<h3 id="dependencias-criticas">Dependencias Críticas:<a class="headerlink" href="#dependencias-criticas" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>sp_registrar_recibo</strong> </li>
+<li>Requiere: <code>fn_precio_compra</code>, tablas recibos, facturas_compra, bonos_especialidad</li>
+<li>
+<p>Genera: trigger <code>trg_actualizar_inventario_recibo</code></p>
+</li>
+<li>
+<p><strong>sp_registrar_exportacion</strong></p>
+</li>
+<li>Requiere: <code>fn_saldo_contrato</code>, trigger <code>trg_validar_contrato</code></li>
+<li>
+<p>Genera: actualización de estado en contratos_exportacion</p>
+</li>
+<li>
+<p><strong>sp_aprobar_evaluacion</strong></p>
+</li>
+<li>Requiere: <code>fn_clasificar_socio</code></li>
+<li>
+<p>Genera: actualización de tipo_asociacion en socios</p>
+</li>
+<li>
+<p><strong>Vistas (v_pagos_pendientes, v_saldo_bodegas)</strong></p>
+</li>
+<li>Requieren: triggers de inventario y facturación funcionando correctamente</li>
+</ul>
+<hr />
+<h2 id="iv-impacto-de-las-omisiones">IV. IMPACTO DE LAS OMISIONES<a class="headerlink" href="#iv-impacto-de-las-omisiones" title="Permanent link">&para;</a></h2>
+<h3 id="41-funcionalidad-operacional">4.1 Funcionalidad Operacional<a class="headerlink" href="#41-funcionalidad-operacional" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Proceso</th>
+<th>¿Se puede realizar?</th>
+<th>Limitación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crear recibo de café</td>
+<td>⚠️ PARCIAL</td>
+<td>Falta cálculo automático de factura; inventario no se actualiza</td>
+</tr>
+<tr>
+<td>Trasladar café entre bodegas</td>
+<td>❌ IMPOSIBLE</td>
+<td>Sin procedimiento, sin validación de saldo</td>
+</tr>
+<tr>
+<td>Exportar café</td>
+<td>❌ IMPOSIBLE</td>
+<td>Sin procedimiento, sin validación de contrato</td>
+</tr>
+<tr>
+<td>Agendar visita técnica</td>
+<td>❌ IMPOSIBLE</td>
+<td>Sin procedimiento, sin validación de disponibilidad</td>
+</tr>
+<tr>
+<td>Aprobar evaluación técnica</td>
+<td>❌ IMPOSIBLE</td>
+<td>Sin procedimiento, sin clasificación automática de socio</td>
+</tr>
+<tr>
+<td>Auditar cambios de empleado</td>
+<td>❌ IMPOSIBLE</td>
+<td>Sin trigger de auditoría</td>
+</tr>
+<tr>
+<td>Consultar saldo de bodega</td>
+<td>⚠️ DEFICIENTE</td>
+<td>Sin vista; requiere query manual</td>
+</tr>
+<tr>
+<td>Consultar estado de contrato</td>
+<td>⚠️ DEFICIENTE</td>
+<td>Sin vista; cálculo manual de avance</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-integridad-de-datos">4.2 Integridad de Datos<a class="headerlink" href="#42-integridad-de-datos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Riesgo</th>
+<th>Severidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inventario</td>
+<td>Desincronización manual vs. realidad</td>
+<td>🔴 CRÍTICA</td>
+</tr>
+<tr>
+<td>Bonificación por especialidad</td>
+<td>No se registra automáticamente</td>
+<td>🔴 CRÍTICA</td>
+</tr>
+<tr>
+<td>Validación de exportación</td>
+<td>Puede exceder cantidad pactada</td>
+<td>🔴 CRÍTICA</td>
+</tr>
+<tr>
+<td>Historial de cambios de rol</td>
+<td>No se registra automáticamente</td>
+<td>🟡 ALTA</td>
+</tr>
+<tr>
+<td>Auditoría de actualizaciones</td>
+<td>No hay trazabilidad completa</td>
+<td>🟡 ALTA</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="v-plan-de-accion-recomendado">V. PLAN DE ACCIÓN RECOMENDADO<a class="headerlink" href="#v-plan-de-accion-recomendado" title="Permanent link">&para;</a></h2>
+<h3 id="fase-1-critica-implementacion-obligatoria">Fase 1: CRÍTICA (Implementación obligatoria)<a class="headerlink" href="#fase-1-critica-implementacion-obligatoria" title="Permanent link">&para;</a></h3>
+<ul>
+<li>✍️ Crear 4 funciones escalares</li>
+<li>✍️ Crear 5 procedimientos almacenados</li>
+<li>✍️ Crear 4 triggers críticos: <code>trg_actualizar_inventario_recibo</code>, <code>trg_bono_especialidad</code>, <code>trg_validar_contrato</code>, <code>trg_prevent_delete_socio_activo</code></li>
+</ul>
+<h3 id="fase-2-importante-auditoria-y-reportes">Fase 2: IMPORTANTE (Auditoría y reportes)<a class="headerlink" href="#fase-2-importante-auditoria-y-reportes" title="Permanent link">&para;</a></h3>
+<ul>
+<li>✍️ Crear 3 triggers de auditoría: <code>trg_auditoria_empleados</code>, <code>trg_historial_rol</code>, <code>trg_log_precios</code></li>
+<li>✍️ Crear 7 vistas (iniciar con v_saldo_bodegas y v_pagos_pendientes)</li>
+</ul>
+<h3 id="fase-3-datos-de-prueba">Fase 3: DATOS DE PRUEBA<a class="headerlink" href="#fase-3-datos-de-prueba" title="Permanent link">&para;</a></h3>
+<ul>
+<li>✍️ Insertar datos semilla (cooperativas, empleados, socios, productores, terrenos, evaluaciones, recibos, contratos, etc.)</li>
+<li>✍️ Validar que todas las vistas retornen datos no vacíos</li>
+</ul>
+<h3 id="fase-4-validacion">Fase 4: VALIDACIÓN<a class="headerlink" href="#fase-4-validacion" title="Permanent link">&para;</a></h3>
+<ul>
+<li>✍️ Ejecutar 10 consultas de análisis (requeridas en sección V del enunciado)</li>
+<li>✍️ Verificar auditoría, historial y trazabilidad</li>
+</ul>
+<hr />
+<h2 id="vi-resumen-de-archivos-generados">VI. RESUMEN DE ARCHIVOS GENERADOS<a class="headerlink" href="#vi-resumen-de-archivos-generados" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Contenido</th>
+<th>Ubicación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mapeo_postgresql.sql</code></td>
+<td>DDL (tablas, enums, índices)</td>
+<td><code>/Sql/mapeo_postgresql.sql</code></td>
+</tr>
+<tr>
+<td><code>diagrama_tablas_mermaid.mmd</code></td>
+<td>ER Mermaid (visual)</td>
+<td><code>/Docs/diagrama_tablas_mermaid.mmd</code></td>
+</tr>
+<tr>
+<td><code>diagrama_tablas_dbdiagram.dbml</code></td>
+<td>DBML para dbdiagram.io</td>
+<td><code>/Docs/diagrama_tablas_dbdiagram.dbml</code></td>
+</tr>
+<tr>
+<td><strong>FALTA:</strong> <code>funciones_escalares.sql</code></td>
+<td>Funciones PL/pgSQL</td>
+<td><code>/Sql/</code></td>
+</tr>
+<tr>
+<td><strong>FALTA:</strong> <code>procedimientos_almacenados.sql</code></td>
+<td>Procedimientos PL/pgSQL</td>
+<td><code>/Sql/</code></td>
+</tr>
+<tr>
+<td><strong>FALTA:</strong> <code>triggers.sql</code></td>
+<td>Triggers PL/pgSQL</td>
+<td><code>/Sql/</code></td>
+</tr>
+<tr>
+<td><strong>FALTA:</strong> <code>vistas.sql</code></td>
+<td>7 Vistas SQL</td>
+<td><code>/Sql/</code></td>
+</tr>
+<tr>
+<td><strong>FALTA:</strong> <code>datos_semilla.sql</code></td>
+<td>Datos de prueba</td>
+<td><code>/Sql/</code></td>
+</tr>
+<tr>
+<td><strong>FALTA:</strong> <code>consultas_analisis.sql</code></td>
+<td>10 Consultas análisis</td>
+<td><code>/Sql/</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="vii-conclusion">VII. CONCLUSIÓN<a class="headerlink" href="#vii-conclusion" title="Permanent link">&para;</a></h2>
+<p><strong>Estado Actual:</strong> ✅ Estructura de base de datos completamente definida (100% tablas, índices, enums)</p>
+<p><strong>Estado Requerido:</strong> ❌ Lógica de negocio y vistas (0% funciones, procedimientos, triggers, vistas)</p>
+<p><strong>Cobertura Funcional:</strong> 43% completada; <strong>57% aún por implementar</strong></p>
+<p><strong>Recomendación:</strong> Proceder inmediatamente con la Fase 1 para que el sistema sea operacional. Las omisiones actuales harían que el sistema fuera <strong>no funcional en producción</strong>.</p>
+<hr />
+<p><em>Análisis completado: 1 de mayo de 2026</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
