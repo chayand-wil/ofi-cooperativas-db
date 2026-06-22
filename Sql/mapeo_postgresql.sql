@@ -213,10 +213,11 @@ CREATE TABLE auditoria_empleados (
     campo_modificado VARCHAR(60) NOT NULL,
     valor_anterior TEXT,
     valor_nuevo TEXT,
-    usuario_bd INT,
+    usuario_bd VARCHAR(100) NOT NULL,
     fecha_cambio TIMESTAMP NOT NULL DEFAULT NOW(),
     FOREIGN KEY (empleado_id) REFERENCES empleados(id),
-    FOREIGN KEY (usuario_bd) REFERENCES empleados(id)
+    -- usuario_bd almacena el usuario de base de datos (current_user)
+    CHECK (NULLIF(BTRIM(usuario_bd), '') IS NOT NULL)
 );
 
 -- ============================================================================
@@ -646,11 +647,12 @@ CREATE TABLE log_precios (
     precio_nuevo DECIMAL(10,2) NOT NULL,
     variacion_abs DECIMAL(10,2),
     variacion_pct DECIMAL(6,2),
-    usuario_bd INT,
+    usuario_bd VARCHAR(100) NOT NULL,
     fecha_cambio TIMESTAMP NOT NULL DEFAULT NOW(),
     FOREIGN KEY (precio_id) REFERENCES precios_cafe(id),
     FOREIGN KEY (tipo_cafe_id) REFERENCES tipos_cafe(id),
-    FOREIGN KEY (usuario_bd) REFERENCES empleados(id)
+    -- usuario_bd almacena el usuario de base de datos (current_user)
+    CHECK (NULLIF(BTRIM(usuario_bd), '') IS NOT NULL)
 );
 
 -- ============================================================================

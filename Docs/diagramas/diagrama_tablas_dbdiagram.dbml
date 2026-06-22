@@ -1,0 +1,687 @@
+// DBML generated from mapeo_postgresql.sql for dbdiagram.io
+
+Enum tipo_cafe_enum {
+  cereza
+  pergamino_humedo
+  pergamino_seco
+  cafe_oro
+}
+
+Enum clasificacion_cafe_enum {
+  Extra
+  Superior
+  Segunda
+  Tercera
+  Caracol
+  Peaberry
+  Descarte
+}
+
+Enum tipo_insumo_enum {
+  insecticida
+  fungicida
+  abono_organico
+  almacigo
+}
+
+Enum estado_empleado_enum {
+  activo
+  inactivo
+}
+
+Enum estado_membresia_enum {
+  activo
+  suspendido
+  inactivo
+}
+
+Enum tipo_asociacion_enum {
+  A
+  B
+  C
+}
+
+Enum estado_evaluacion_enum {
+  pendiente
+  aprobada
+  rechazada
+}
+
+Enum estado_visita_enum {
+  programada
+  en_curso
+  completada
+  cancelada
+}
+
+Enum tipo_aplicacion_enum {
+  fertilizacion
+  control_plagas
+  poda
+  riego
+  muestreo_suelo
+}
+
+Enum forma_pago_enum {
+  efectivo
+  cheque
+}
+
+Enum estado_factura_enum {
+  pendiente
+  pagada
+}
+
+Enum tipo_movimiento_enum {
+  entrada_recibo
+  salida_traslado
+  entrada_traslado
+  salida_exportacion
+}
+
+Enum estado_traslado_enum {
+  en_transito
+  recibido
+  cancelado
+}
+
+Enum estado_contrato_enum {
+  vigente
+  cumplido
+  cancelado
+}
+
+Enum categoria_activo_enum {
+  vehiculo
+  maquinaria
+  mobiliario
+  herramienta
+  infraestructura
+}
+
+Enum estado_activo_enum {
+  en_uso
+  en_reparacion
+  dado_de_baja
+}
+
+Enum metodo_secado_enum {
+  patio
+  maquina
+}
+
+Table municipios {
+  id integer [pk]
+  nombre varchar [not null]
+  departamento varchar [not null, default: 'Huehuetenango']
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table roles {
+  id integer [pk]
+  nombre varchar [not null, unique]
+  descripcion varchar
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table tipos_cafe {
+  id integer [pk]
+  nombre tipo_cafe_enum [not null, unique]
+  descripcion varchar
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table clasificaciones_cafe {
+  id integer [pk]
+  nombre clasificacion_cafe_enum [not null, unique]
+  descripcion varchar
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table tipos_insumo {
+  id integer [pk]
+  nombre tipo_insumo_enum [not null, unique]
+  descripcion varchar
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table variedades_cafe {
+  id integer [pk]
+  nombre varchar [not null, unique]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table empresas_extranjeras {
+  id integer [pk]
+  nombre varchar [not null]
+  pais varchar [not null]
+  ciudad varchar
+  contacto varchar
+  correo varchar
+  telefono varchar
+  activa boolean [not null, default: true]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table bonos_especialidad_config {
+  id integer [pk]
+  puntaje_min decimal [not null]
+  puntaje_max decimal [not null]
+  bono_quintal decimal [not null]
+  temporada_inicio date [not null]
+  temporada_fin date [not null]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table cooperativas {
+  id integer [pk]
+  nombre varchar [not null]
+  municipio_id integer [not null]
+  direccion varchar
+  telefono varchar
+  correo varchar
+  activa boolean [not null, default: true]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table bodegas {
+  id integer [pk]
+  codigo varchar [not null, unique]
+  nombre varchar [not null]
+  cooperativa_id integer [not null]
+  es_central boolean [not null, default: false]
+  capacidad_qq decimal [not null]
+  bodeguero_id integer
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table productores {
+  id integer [pk]
+  nombre varchar [not null]
+  apellido varchar [not null]
+  dpi varchar [not null, unique]
+  nit varchar
+  telefono varchar
+  municipio_id integer [not null]
+  aldea varchar
+  fecha_registro date [not null]
+  es_socio boolean [not null, default: false]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table empleados {
+  id integer [pk]
+  codigo varchar [not null, unique]
+  nombre varchar [not null]
+  apellido varchar [not null]
+  dpi varchar [not null, unique]
+  nit varchar
+  telefono varchar
+  direccion varchar
+  fecha_ingreso date [not null]
+  salario_base decimal [not null]
+  rol_id integer [not null]
+  cooperativa_id integer [not null]
+  num_colegiado varchar
+  tipo_licencia varchar
+  num_licencia varchar
+  estado estado_empleado_enum [not null, default: 'activo']
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table socios {
+  id integer [pk]
+  productor_id integer [not null]
+  cooperativa_id integer [not null]
+  fecha_ingreso_socio date [not null]
+  tipo_asociacion tipo_asociacion_enum
+  estado_membresia estado_membresia_enum [not null, default: 'activo']
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table historial_roles {
+  id integer [pk]
+  empleado_id integer [not null]
+  rol_id integer [not null]
+  fecha_inicio date [not null]
+  fecha_fin date
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table auditoria_empleados {
+  id integer [pk]
+  empleado_id integer [not null]
+  campo_modificado varchar [not null]
+  valor_anterior text
+  valor_nuevo text
+  usuario_bd integer
+  fecha_cambio timestamp [not null]
+}
+
+Table terrenos {
+  id integer [pk]
+  codigo varchar [not null, unique]
+  nombre varchar [not null]
+  productor_id integer [not null]
+  municipio_id integer [not null]
+  aldea varchar
+  altitud_msnm decimal
+  area_estimada_cuerdas decimal
+  area_calculada_cuerdas decimal
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table esquineros_terreno {
+  id integer [pk]
+  terreno_id integer [not null]
+  numero_orden smallint [not null]
+  coord_x decimal [not null]
+  coord_y decimal [not null]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table evaluaciones_tecnicas {
+  id integer [pk]
+  terreno_id integer [not null]
+  tecnico_id integer [not null]
+  supervisor_id integer
+  fecha_evaluacion date [not null]
+  plantas_por_cuerda smallint
+  edad_cafetal_anios smallint
+  variedad_id integer
+  observaciones_suelo text
+  porcentaje_pendiente decimal
+  puntuacion_tecnica decimal
+  estado estado_evaluacion_enum [not null, default: 'pendiente']
+  comentario_supervisor text
+  fecha_decision date
+  foto_url varchar
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table entregas_insumos {
+  id integer [pk]
+  socio_id integer [not null]
+  terreno_id integer [not null]
+  tipo_insumo_id integer [not null]
+  cantidad decimal [not null]
+  unidad_medida varchar
+  fecha_entrega date [not null]
+  responsable_id integer [not null]
+  observaciones text
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table visitas_tecnicas {
+  id integer [pk]
+  gerente_id integer [not null]
+  tecnico_id integer [not null]
+  fecha_programada date [not null]
+  fecha_real_ejecucion date
+  estado estado_visita_enum [not null, default: 'programada']
+  observaciones_generales text
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table visita_terrenos {
+  id integer [pk]
+  visita_id integer [not null]
+  terreno_id integer [not null]
+  tipo_aplicacion tipo_aplicacion_enum
+  producto varchar
+  dosis_recomendada varchar
+  instrucciones text
+  hallazgos text
+  actividades_realizadas text
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table recibos {
+  id integer [pk]
+  numero varchar [not null, unique]
+  bodega_id integer [not null]
+  productor_id integer [not null]
+  bodeguero_id integer [not null]
+  supervisor_id integer
+  tipo_cafe_id integer [not null]
+  peso_bruto_qq decimal [not null]
+  peso_neto_qq decimal
+  fecha_recibo date [not null]
+  hora_recibo time
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table turnos_descarga {
+  id integer [pk]
+  recibo_id integer [not null]
+  cargador_id integer [not null]
+  sacos_descargados smallint [not null]
+  hora_inicio time [not null]
+  hora_fin time [not null]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table control_calidad {
+  id integer [pk]
+  recibo_id integer [not null]
+  responsable_id integer [not null]
+  porcentaje_humedad decimal
+  rendimiento_estimado decimal
+  defectos text
+  puntaje_taza decimal
+  es_especialidad boolean [not null, default: false]
+  fecha_evaluacion date [not null]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table facturas_compra {
+  id integer [pk]
+  numero varchar [not null, unique]
+  recibo_id integer [not null]
+  contador_id integer [not null]
+  fecha_factura date [not null]
+  quintales_netos decimal [not null]
+  precio_unitario decimal [not null]
+  monto_total decimal [not null]
+  anticipo decimal [default: 0]
+  saldo_pagar decimal [not null]
+  forma_pago forma_pago_enum [not null]
+  banco varchar
+  num_cheque varchar
+  fecha_cheque date
+  estado estado_factura_enum [not null, default: 'pendiente']
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table bonos_especialidad {
+  id integer [pk]
+  recibo_id integer [not null]
+  config_bono_id integer [not null]
+  quintales decimal [not null]
+  bono_por_quintal decimal [not null]
+  monto_total_bono decimal [not null]
+  pagado boolean [not null, default: false]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table lotes_procesamiento {
+  id integer [pk]
+  codigo varchar [not null, unique]
+  recibo_id integer [not null]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table beneficiado_humedo {
+  id integer [pk]
+  lote_id integer [not null]
+  operador_id integer [not null]
+  fecha date [not null]
+  volumen_entrada_qq decimal [not null]
+  merma_kg decimal
+  observaciones text
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table secado {
+  id integer [pk]
+  lote_id integer [not null]
+  operador_id integer [not null]
+  metodo metodo_secado_enum [not null]
+  temperatura_c decimal
+  dias_empleados smallint
+  humedad_final_pct decimal
+  fecha_inicio date [not null]
+  fecha_fin date
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table beneficiado_seco {
+  id integer [pk]
+  lote_id integer [not null]
+  operador_id integer [not null]
+  fecha date [not null]
+  qq_pergamino_entrada decimal [not null]
+  qq_oro_resultado decimal [not null]
+  porcentaje_rendimiento decimal [not null]
+  observaciones text
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table clasificaciones_lote {
+  id integer [pk]
+  lote_id integer [not null]
+  clasificacion_id integer [not null]
+  cantidad_qq decimal [not null]
+  fecha_clasificacion date [not null]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table inventario_cafe {
+  id integer [pk]
+  bodega_id integer [not null]
+  tipo_cafe_id integer [not null]
+  clasificacion_id integer [not null]
+  cantidad_qq decimal [not null, default: 0]
+  ultima_actualizacion timestamp [not null]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table movimientos_inventario {
+  id integer [pk]
+  bodega_id integer [not null]
+  tipo_cafe_id integer [not null]
+  clasificacion_id integer [not null]
+  tipo_movimiento tipo_movimiento_enum [not null]
+  cantidad_qq decimal [not null]
+  referencia_id integer
+  responsable_id integer [not null]
+  fecha timestamp [not null, default: `now()`]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table activos {
+  id integer [pk]
+  codigo varchar [not null, unique]
+  descripcion varchar [not null]
+  categoria categoria_activo_enum [not null]
+  fecha_adquisicion date [not null]
+  valor_compra decimal [not null]
+  estado estado_activo_enum [not null, default: 'en_uso']
+  cooperativa_id integer [not null]
+  responsable_id integer
+  observaciones text
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table traslados {
+  id integer [pk]
+  numero varchar [not null, unique]
+  bodega_origen_id integer [not null]
+  bodega_destino_id integer [not null]
+  clasificacion_id integer [not null]
+  cantidad_qq decimal [not null]
+  transportista_id integer [not null]
+  vehiculo_id integer [not null]
+  bodeguero_despacha_id integer [not null]
+  bodeguero_recibe_id integer [not null]
+  fecha_salida timestamp [not null]
+  fecha_llegada timestamp
+  nota_contable varchar
+  estado estado_traslado_enum [not null, default: 'en_transito']
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table contratos_exportacion {
+  id integer [pk]
+  numero varchar [not null, unique]
+  empresa_id integer [not null]
+  fecha_firma date [not null]
+  fecha_entrega_est date [not null]
+  qq_totales_pactados decimal [not null]
+  precio_usd_quintal decimal [not null]
+  estado estado_contrato_enum [not null, default: 'vigente']
+  observaciones text
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table contrato_detalle {
+  id integer [pk]
+  contrato_id integer [not null]
+  tipo_cafe_id integer [not null]
+  clasificacion_id integer [not null]
+  cantidad_qq decimal [not null]
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table exportaciones {
+  id integer [pk]
+  numero varchar [not null, unique]
+  contrato_id integer [not null]
+  bodega_origen_id integer [not null]
+  transportista_id integer [not null]
+  vehiculo_id integer [not null]
+  autorizador_id integer [not null]
+  fecha_despacho date [not null]
+  quintales_exportados decimal [not null]
+  num_contenedor varchar
+  puerto_salida varchar
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table precios_cafe {
+  id integer [pk]
+  tipo_cafe_id integer [not null]
+  precio_quintal decimal [not null]
+  fecha_vigencia date [not null]
+  fecha_fin date
+  created_at timestamp [not null]
+  updated_at timestamp [not null]
+}
+
+Table log_precios {
+  id integer [pk]
+  precio_id integer
+  tipo_cafe_id integer [not null]
+  precio_anterior decimal
+  precio_nuevo decimal [not null]
+  variacion_abs decimal
+  variacion_pct decimal
+  usuario_bd integer
+  fecha_cambio timestamp [not null]
+}
+
+Ref: cooperativas.municipio_id > municipios.id
+Ref: bodegas.cooperativa_id > cooperativas.id
+Ref: bodegas.bodeguero_id > empleados.id
+Ref: productores.municipio_id > municipios.id
+Ref: empleados.rol_id > roles.id
+Ref: empleados.cooperativa_id > cooperativas.id
+Ref: socios.productor_id > productores.id
+Ref: socios.cooperativa_id > cooperativas.id
+Ref: historial_roles.empleado_id > empleados.id
+Ref: historial_roles.rol_id > roles.id
+Ref: auditoria_empleados.empleado_id > empleados.id
+Ref: auditoria_empleados.usuario_bd > empleados.id
+Ref: terrenos.productor_id > productores.id
+Ref: terrenos.municipio_id > municipios.id
+Ref: esquineros_terreno.terreno_id > terrenos.id
+Ref: evaluaciones_tecnicas.terreno_id > terrenos.id
+Ref: evaluaciones_tecnicas.tecnico_id > empleados.id
+Ref: evaluaciones_tecnicas.supervisor_id > empleados.id
+Ref: evaluaciones_tecnicas.variedad_id > variedades_cafe.id
+Ref: entregas_insumos.socio_id > socios.id
+Ref: entregas_insumos.terreno_id > terrenos.id
+Ref: entregas_insumos.tipo_insumo_id > tipos_insumo.id
+Ref: entregas_insumos.responsable_id > empleados.id
+Ref: visitas_tecnicas.gerente_id > empleados.id
+Ref: visitas_tecnicas.tecnico_id > empleados.id
+Ref: visita_terrenos.visita_id > visitas_tecnicas.id
+Ref: visita_terrenos.terreno_id > terrenos.id
+Ref: recibos.bodega_id > bodegas.id
+Ref: recibos.productor_id > productores.id
+Ref: recibos.bodeguero_id > empleados.id
+Ref: recibos.supervisor_id > empleados.id
+Ref: recibos.tipo_cafe_id > tipos_cafe.id
+Ref: turnos_descarga.recibo_id > recibos.id
+Ref: turnos_descarga.cargador_id > empleados.id
+Ref: control_calidad.recibo_id > recibos.id
+Ref: control_calidad.responsable_id > empleados.id
+Ref: facturas_compra.recibo_id > recibos.id
+Ref: facturas_compra.contador_id > empleados.id
+Ref: bonos_especialidad.recibo_id > recibos.id
+Ref: bonos_especialidad.config_bono_id > bonos_especialidad_config.id
+Ref: lotes_procesamiento.recibo_id > recibos.id
+Ref: beneficiado_humedo.lote_id > lotes_procesamiento.id
+Ref: beneficiado_humedo.operador_id > empleados.id
+Ref: secado.lote_id > lotes_procesamiento.id
+Ref: secado.operador_id > empleados.id
+Ref: beneficiado_seco.lote_id > lotes_procesamiento.id
+Ref: beneficiado_seco.operador_id > empleados.id
+Ref: clasificaciones_lote.lote_id > lotes_procesamiento.id
+Ref: clasificaciones_lote.clasificacion_id > clasificaciones_cafe.id
+Ref: inventario_cafe.bodega_id > bodegas.id
+Ref: inventario_cafe.tipo_cafe_id > tipos_cafe.id
+Ref: inventario_cafe.clasificacion_id > clasificaciones_cafe.id
+Ref: movimientos_inventario.bodega_id > bodegas.id
+Ref: movimientos_inventario.tipo_cafe_id > tipos_cafe.id
+Ref: movimientos_inventario.clasificacion_id > clasificaciones_cafe.id
+Ref: movimientos_inventario.responsable_id > empleados.id
+Ref: activos.cooperativa_id > cooperativas.id
+Ref: activos.responsable_id > empleados.id
+Ref: traslados.bodega_origen_id > bodegas.id
+Ref: traslados.bodega_destino_id > bodegas.id
+Ref: traslados.clasificacion_id > clasificaciones_cafe.id
+Ref: traslados.transportista_id > empleados.id
+Ref: traslados.vehiculo_id > activos.id
+Ref: traslados.bodeguero_despacha_id > empleados.id
+Ref: traslados.bodeguero_recibe_id > empleados.id
+Ref: contratos_exportacion.empresa_id > empresas_extranjeras.id
+Ref: contrato_detalle.contrato_id > contratos_exportacion.id
+Ref: contrato_detalle.tipo_cafe_id > tipos_cafe.id
+Ref: contrato_detalle.clasificacion_id > clasificaciones_cafe.id
+Ref: exportaciones.contrato_id > contratos_exportacion.id
+Ref: exportaciones.bodega_origen_id > bodegas.id
+Ref: exportaciones.transportista_id > empleados.id
+Ref: exportaciones.vehiculo_id > activos.id
+Ref: exportaciones.autorizador_id > empleados.id
+Ref: precios_cafe.tipo_cafe_id > tipos_cafe.id
+Ref: log_precios.precio_id > precios_cafe.id
+Ref: log_precios.tipo_cafe_id > tipos_cafe.id
+Ref: log_precios.usuario_bd > empleados.id

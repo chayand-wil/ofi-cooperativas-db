@@ -1,0 +1,576 @@
+erDiagram
+    MUNICIPIOS {
+        INTEGER id PK
+        VARCHAR nombre
+        VARCHAR departamento
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    ROLES {
+        INTEGER id PK
+        VARCHAR nombre
+        VARCHAR descripcion
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    TIPOS_CAFE {
+        INTEGER id PK
+        tipo_cafe_enum nombre
+        VARCHAR descripcion
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    CLASIFICACIONES_CAFE {
+        INTEGER id PK
+        clasificacion_cafe_enum nombre
+        VARCHAR descripcion
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    TIPOS_INSUMO {
+        INTEGER id PK
+        tipo_insumo_enum nombre
+        VARCHAR descripcion
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    VARIEDADES_CAFE {
+        INTEGER id PK
+        VARCHAR nombre
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    EMPRESAS_EXTRANJERAS {
+        INTEGER id PK
+        VARCHAR nombre
+        VARCHAR pais
+        VARCHAR ciudad
+        VARCHAR contacto
+        VARCHAR correo
+        VARCHAR telefono
+        BOOLEAN activa
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    BONOS_ESPECIALIDAD_CONFIG {
+        INTEGER id PK
+        DECIMAL_5_2 puntaje_min
+        DECIMAL_5_2 puntaje_max
+        DECIMAL_10_2 bono_quintal
+        DATE temporada_inicio
+        DATE temporada_fin
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    COOPERATIVAS {
+        INTEGER id PK
+        VARCHAR nombre
+        INTEGER municipio_id FK
+        VARCHAR direccion
+        VARCHAR telefono
+        VARCHAR correo
+        BOOLEAN activa
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    BODEGAS {
+        INTEGER id PK
+        VARCHAR codigo
+        VARCHAR nombre
+        INTEGER cooperativa_id FK
+        BOOLEAN es_central
+        DECIMAL_10_2 capacidad_qq
+        INTEGER bodeguero_id FK
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    PRODUCTORES {
+        INTEGER id PK
+        VARCHAR nombre
+        VARCHAR apellido
+        VARCHAR dpi
+        VARCHAR nit
+        VARCHAR telefono
+        INTEGER municipio_id FK
+        VARCHAR aldea
+        DATE fecha_registro
+        BOOLEAN es_socio
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    EMPLEADOS {
+        INTEGER id PK
+        VARCHAR codigo
+        VARCHAR nombre
+        VARCHAR apellido
+        VARCHAR dpi
+        VARCHAR nit
+        VARCHAR telefono
+        VARCHAR direccion
+        DATE fecha_ingreso
+        DECIMAL_10_2 salario_base
+        INTEGER rol_id FK
+        INTEGER cooperativa_id FK
+        VARCHAR num_colegiado
+        VARCHAR tipo_licencia
+        VARCHAR num_licencia
+        estado_empleado_enum estado
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    SOCIOS {
+        INTEGER id PK
+        INTEGER productor_id FK
+        INTEGER cooperativa_id FK
+        DATE fecha_ingreso_socio
+        tipo_asociacion_enum tipo_asociacion
+        estado_membresia_enum estado_membresia
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    HISTORIAL_ROLES {
+        INTEGER id PK
+        INTEGER empleado_id FK
+        INTEGER rol_id FK
+        DATE fecha_inicio
+        DATE fecha_fin
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    AUDITORIA_EMPLEADOS {
+        INTEGER id PK
+        INTEGER empleado_id FK
+        VARCHAR campo_modificado
+        TEXT valor_anterior
+        TEXT valor_nuevo
+        INTEGER usuario_bd FK
+        TIMESTAMP fecha_cambio
+    }
+
+    TERRENOS {
+        INTEGER id PK
+        VARCHAR codigo
+        VARCHAR nombre
+        INTEGER productor_id FK
+        INTEGER municipio_id FK
+        VARCHAR aldea
+        DECIMAL_7_2 altitud_msnm
+        DECIMAL_8_2 area_estimada_cuerdas
+        DECIMAL_8_4 area_calculada_cuerdas
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    ESQUINEROS_TERRENO {
+        INTEGER id PK
+        INTEGER terreno_id FK
+        SMALLINT numero_orden
+        DECIMAL_15_8 coord_x
+        DECIMAL_15_8 coord_y
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    EVALUACIONES_TECNICAS {
+        INTEGER id PK
+        INTEGER terreno_id FK
+        INTEGER tecnico_id FK
+        INTEGER supervisor_id FK
+        DATE fecha_evaluacion
+        SMALLINT plantas_por_cuerda
+        SMALLINT edad_cafetal_anios
+        INTEGER variedad_id FK
+        TEXT observaciones_suelo
+        DECIMAL_5_2 porcentaje_pendiente
+        DECIMAL_5_2 puntuacion_tecnica
+        estado_evaluacion_enum estado
+        TEXT comentario_supervisor
+        DATE fecha_decision
+        VARCHAR foto_url
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    ENTREGAS_INSUMOS {
+        INTEGER id PK
+        INTEGER socio_id FK
+        INTEGER terreno_id FK
+        INTEGER tipo_insumo_id FK
+        DECIMAL_10_2 cantidad
+        VARCHAR unidad_medida
+        DATE fecha_entrega
+        INTEGER responsable_id FK
+        TEXT observaciones
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    VISITAS_TECNICAS {
+        INTEGER id PK
+        INTEGER gerente_id FK
+        INTEGER tecnico_id FK
+        DATE fecha_programada
+        DATE fecha_real_ejecucion
+        estado_visita_enum estado
+        TEXT observaciones_generales
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    VISITA_TERRENOS {
+        INTEGER id PK
+        INTEGER visita_id FK
+        INTEGER terreno_id FK
+        tipo_aplicacion_enum tipo_aplicacion
+        VARCHAR producto
+        VARCHAR dosis_recomendada
+        TEXT instrucciones
+        TEXT hallazgos
+        TEXT actividades_realizadas
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    RECIBOS {
+        INTEGER id PK
+        VARCHAR numero
+        INTEGER bodega_id FK
+        INTEGER productor_id FK
+        INTEGER bodeguero_id FK
+        INTEGER supervisor_id FK
+        INTEGER tipo_cafe_id FK
+        DECIMAL_10_2 peso_bruto_qq
+        DECIMAL_10_2 peso_neto_qq
+        DATE fecha_recibo
+        TIME hora_recibo
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    TURNOS_DESCARGA {
+        INTEGER id PK
+        INTEGER recibo_id FK
+        INTEGER cargador_id FK
+        SMALLINT sacos_descargados
+        TIME hora_inicio
+        TIME hora_fin
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    CONTROL_CALIDAD {
+        INTEGER id PK
+        INTEGER recibo_id FK
+        INTEGER responsable_id FK
+        DECIMAL_5_2 porcentaje_humedad
+        DECIMAL_5_2 rendimiento_estimado
+        TEXT defectos
+        DECIMAL_5_2 puntaje_taza
+        BOOLEAN es_especialidad
+        DATE fecha_evaluacion
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    FACTURAS_COMPRA {
+        INTEGER id PK
+        VARCHAR numero
+        INTEGER recibo_id FK
+        INTEGER contador_id FK
+        DATE fecha_factura
+        DECIMAL_10_2 quintales_netos
+        DECIMAL_10_2 precio_unitario
+        DECIMAL_12_2 monto_total
+        DECIMAL_12_2 anticipo
+        DECIMAL_12_2 saldo_pagar
+        forma_pago_enum forma_pago
+        VARCHAR banco
+        VARCHAR num_cheque
+        DATE fecha_cheque
+        estado_factura_enum estado
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    BONOS_ESPECIALIDAD {
+        INTEGER id PK
+        INTEGER recibo_id FK
+        INTEGER config_bono_id FK
+        DECIMAL_10_2 quintales
+        DECIMAL_10_2 bono_por_quintal
+        DECIMAL_12_2 monto_total_bono
+        BOOLEAN pagado
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    LOTES_PROCESAMIENTO {
+        INTEGER id PK
+        VARCHAR codigo
+        INTEGER recibo_id FK
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    BENEFICIADO_HUMEDO {
+        INTEGER id PK
+        INTEGER lote_id FK
+        INTEGER operador_id FK
+        DATE fecha
+        DECIMAL_10_2 volumen_entrada_qq
+        DECIMAL_10_2 merma_kg
+        TEXT observaciones
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    SECADO {
+        INTEGER id PK
+        INTEGER lote_id FK
+        INTEGER operador_id FK
+        metodo_secado_enum metodo
+        DECIMAL_5_2 temperatura_c
+        SMALLINT dias_empleados
+        DECIMAL_5_2 humedad_final_pct
+        DATE fecha_inicio
+        DATE fecha_fin
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    BENEFICIADO_SECO {
+        INTEGER id PK
+        INTEGER lote_id FK
+        INTEGER operador_id FK
+        DATE fecha
+        DECIMAL_10_2 qq_pergamino_entrada
+        DECIMAL_10_2 qq_oro_resultado
+        DECIMAL_5_2 porcentaje_rendimiento
+        TEXT observaciones
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    CLASIFICACIONES_LOTE {
+        INTEGER id PK
+        INTEGER lote_id FK
+        INTEGER clasificacion_id FK
+        DECIMAL_10_2 cantidad_qq
+        DATE fecha_clasificacion
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    INVENTARIO_CAFE {
+        INTEGER id PK
+        INTEGER bodega_id FK
+        INTEGER tipo_cafe_id FK
+        INTEGER clasificacion_id FK
+        DECIMAL_10_2 cantidad_qq
+        TIMESTAMP ultima_actualizacion
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    MOVIMIENTOS_INVENTARIO {
+        INTEGER id PK
+        INTEGER bodega_id FK
+        INTEGER tipo_cafe_id FK
+        INTEGER clasificacion_id FK
+        tipo_movimiento_enum tipo_movimiento
+        DECIMAL_10_2 cantidad_qq
+        INTEGER referencia_id
+        INTEGER responsable_id FK
+        TIMESTAMP fecha
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    ACTIVOS {
+        INTEGER id PK
+        VARCHAR codigo
+        VARCHAR descripcion
+        categoria_activo_enum categoria
+        DATE fecha_adquisicion
+        DECIMAL_12_2 valor_compra
+        estado_activo_enum estado
+        INTEGER cooperativa_id FK
+        INTEGER responsable_id FK
+        TEXT observaciones
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    TRASLADOS {
+        INTEGER id PK
+        VARCHAR numero
+        INTEGER bodega_origen_id FK
+        INTEGER bodega_destino_id FK
+        INTEGER clasificacion_id FK
+        DECIMAL_10_2 cantidad_qq
+        INTEGER transportista_id FK
+        INTEGER vehiculo_id FK
+        INTEGER bodeguero_despacha_id FK
+        INTEGER bodeguero_recibe_id FK
+        TIMESTAMP fecha_salida
+        TIMESTAMP fecha_llegada
+        VARCHAR nota_contable
+        estado_traslado_enum estado
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    CONTRATOS_EXPORTACION {
+        INTEGER id PK
+        VARCHAR numero
+        INTEGER empresa_id FK
+        DATE fecha_firma
+        DATE fecha_entrega_est
+        DECIMAL_10_2 qq_totales_pactados
+        DECIMAL_10_2 precio_usd_quintal
+        estado_contrato_enum estado
+        TEXT observaciones
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    CONTRATO_DETALLE {
+        INTEGER id PK
+        INTEGER contrato_id FK
+        INTEGER tipo_cafe_id FK
+        INTEGER clasificacion_id FK
+        DECIMAL_10_2 cantidad_qq
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    EXPORTACIONES {
+        INTEGER id PK
+        VARCHAR numero
+        INTEGER contrato_id FK
+        INTEGER bodega_origen_id FK
+        INTEGER transportista_id FK
+        INTEGER vehiculo_id FK
+        INTEGER autorizador_id FK
+        DATE fecha_despacho
+        DECIMAL_10_2 quintales_exportados
+        VARCHAR num_contenedor
+        VARCHAR puerto_salida
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    PRECIOS_CAFE {
+        INTEGER id PK
+        INTEGER tipo_cafe_id FK
+        DECIMAL_10_2 precio_quintal
+        DATE fecha_vigencia
+        DATE fecha_fin
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    LOG_PRECIOS {
+        INTEGER id PK
+        INTEGER precio_id FK
+        INTEGER tipo_cafe_id FK
+        DECIMAL_10_2 precio_anterior
+        DECIMAL_10_2 precio_nuevo
+        DECIMAL_10_2 variacion_abs
+        DECIMAL_6_2 variacion_pct
+        INTEGER usuario_bd FK
+        TIMESTAMP fecha_cambio
+    }
+
+    %% Relaciones (child }o--|| parent : fk_field)
+    COOPERATIVAS }o--|| MUNICIPIOS : municipio_id
+    BODEGAS }o--|| COOPERATIVAS : cooperativa_id
+    BODEGAS }o--|| EMPLEADOS : bodeguero_id
+    PRODUCTORES }o--|| MUNICIPIOS : municipio_id
+    EMPLEADOS }o--|| ROLES : rol_id
+    EMPLEADOS }o--|| COOPERATIVAS : cooperativa_id
+    SOCIOS }o--|| PRODUCTORES : productor_id
+    SOCIOS }o--|| COOPERATIVAS : cooperativa_id
+    HISTORIAL_ROLES }o--|| EMPLEADOS : empleado_id
+    HISTORIAL_ROLES }o--|| ROLES : rol_id
+    AUDITORIA_EMPLEADOS }o--|| EMPLEADOS : empleado_id
+    AUDITORIA_EMPLEADOS }o--|| EMPLEADOS : usuario_bd
+    TERRENOS }o--|| PRODUCTORES : productor_id
+    TERRENOS }o--|| MUNICIPIOS : municipio_id
+    ESQUINEROS_TERRENO }o--|| TERRENOS : terreno_id
+    EVALUACIONES_TECNICAS }o--|| TERRENOS : terreno_id
+    EVALUACIONES_TECNICAS }o--|| EMPLEADOS : tecnico_id
+    EVALUACIONES_TECNICAS }o--|| EMPLEADOS : supervisor_id
+    EVALUACIONES_TECNICAS }o--|| VARIEDADES_CAFE : variedad_id
+    ENTREGAS_INSUMOS }o--|| SOCIOS : socio_id
+    ENTREGAS_INSUMOS }o--|| TERRENOS : terreno_id
+    ENTREGAS_INSUMOS }o--|| TIPOS_INSUMO : tipo_insumo_id
+    ENTREGAS_INSUMOS }o--|| EMPLEADOS : responsable_id
+    VISITAS_TECNICAS }o--|| EMPLEADOS : gerente_id
+    VISITAS_TECNICAS }o--|| EMPLEADOS : tecnico_id
+    VISITA_TERRENOS }o--|| VISITAS_TECNICAS : visita_id
+    VISITA_TERRENOS }o--|| TERRENOS : terreno_id
+    RECIBOS }o--|| BODEGAS : bodega_id
+    RECIBOS }o--|| PRODUCTORES : productor_id
+    RECIBOS }o--|| EMPLEADOS : bodeguero_id
+    RECIBOS }o--|| EMPLEADOS : supervisor_id
+    RECIBOS }o--|| TIPOS_CAFE : tipo_cafe_id
+    TURNOS_DESCARGA }o--|| RECIBOS : recibo_id
+    TURNOS_DESCARGA }o--|| EMPLEADOS : cargador_id
+    CONTROL_CALIDAD }o--|| RECIBOS : recibo_id
+    CONTROL_CALIDAD }o--|| EMPLEADOS : responsable_id
+    FACTURAS_COMPRA }o--|| RECIBOS : recibo_id
+    FACTURAS_COMPRA }o--|| EMPLEADOS : contador_id
+    BONOS_ESPECIALIDAD }o--|| RECIBOS : recibo_id
+    BONOS_ESPECIALIDAD }o--|| BONOS_ESPECIALIDAD_CONFIG : config_bono_id
+    LOTES_PROCESAMIENTO }o--|| RECIBOS : recibo_id
+    BENEFICIADO_HUMEDO }o--|| LOTES_PROCESAMIENTO : lote_id
+    BENEFICIADO_HUMEDO }o--|| EMPLEADOS : operador_id
+    SECADO }o--|| LOTES_PROCESAMIENTO : lote_id
+    SECADO }o--|| EMPLEADOS : operador_id
+    BENEFICIADO_SECO }o--|| LOTES_PROCESAMIENTO : lote_id
+    BENEFICIADO_SECO }o--|| EMPLEADOS : operador_id
+    CLASIFICACIONES_LOTE }o--|| LOTES_PROCESAMIENTO : lote_id
+    CLASIFICACIONES_LOTE }o--|| CLASIFICACIONES_CAFE : clasificacion_id
+    INVENTARIO_CAFE }o--|| BODEGAS : bodega_id
+    INVENTARIO_CAFE }o--|| TIPOS_CAFE : tipo_cafe_id
+    INVENTARIO_CAFE }o--|| CLASIFICACIONES_CAFE : clasificacion_id
+    MOVIMIENTOS_INVENTARIO }o--|| BODEGAS : bodega_id
+    MOVIMIENTOS_INVENTARIO }o--|| TIPOS_CAFE : tipo_cafe_id
+    MOVIMIENTOS_INVENTARIO }o--|| CLASIFICACIONES_CAFE : clasificacion_id
+    MOVIMIENTOS_INVENTARIO }o--|| EMPLEADOS : responsable_id
+    ACTIVOS }o--|| COOPERATIVAS : cooperativa_id
+    ACTIVOS }o--|| EMPLEADOS : responsable_id
+    TRASLADOS }o--|| BODEGAS : bodega_origen_id
+    TRASLADOS }o--|| BODEGAS : bodega_destino_id
+    TRASLADOS }o--|| CLASIFICACIONES_CAFE : clasificacion_id
+    TRASLADOS }o--|| EMPLEADOS : transportista_id
+    TRASLADOS }o--|| ACTIVOS : vehiculo_id
+    TRASLADOS }o--|| EMPLEADOS : bodeguero_despacha_id
+    TRASLADOS }o--|| EMPLEADOS : bodeguero_recibe_id
+    CONTRATOS_EXPORTACION }o--|| EMPRESAS_EXTRANJERAS : empresa_id
+    CONTRATO_DETALLE }o--|| CONTRATOS_EXPORTACION : contrato_id
+    CONTRATO_DETALLE }o--|| TIPOS_CAFE : tipo_cafe_id
+    CONTRATO_DETALLE }o--|| CLASIFICACIONES_CAFE : clasificacion_id
+    EXPORTACIONES }o--|| CONTRATOS_EXPORTACION : contrato_id
+    EXPORTACIONES }o--|| BODEGAS : bodega_origen_id
+    EXPORTACIONES }o--|| EMPLEADOS : transportista_id
+    EXPORTACIONES }o--|| ACTIVOS : vehiculo_id
+    EXPORTACIONES }o--|| EMPLEADOS : autorizador_id
+    PRECIOS_CAFE }o--|| TIPOS_CAFE : tipo_cafe_id
+    LOG_PRECIOS }o--|| PRECIOS_CAFE : precio_id
+    LOG_PRECIOS }o--|| TIPOS_CAFE : tipo_cafe_id
