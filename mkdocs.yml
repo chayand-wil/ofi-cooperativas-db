@@ -1,0 +1,38 @@
+site_name: OFI Cooperativas - Práctica 2
+site_description: Documentación del proyecto universitario de Bases de Datos 1 - Sistema de gestión para cooperativas cafetaleras
+site_author: Wilson Chay
+
+theme:
+  name: material
+  palette:
+    primary: brown
+    accent: amber
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.top
+    - search.highlight
+
+nav:
+  - Inicio: index.md
+  - Modelo de Negocio: modelo_negocio.md
+  - Documentación Técnica:
+    - Abstracción de Tablas: abstraccion_tablas.md
+    - Mapeo PostgreSQL: mapeo_postgresql.md
+    - Documentación Técnica Completa: documentacion_tecnica.md
+  - Consultas y Vistas:
+    - Ejemplos de Consultas: ejemplos_consultas.md
+    - Salidas de Consultas y Vistas: salidas_consultas_y_vistas.md
+  - Pruebas:
+    - Pruebas de Vistas: pruebas_vistas.md
+    - Pruebas de Procedures y Triggers: pruebas_procedures_triggers.md
+  - Análisis de Cobertura: ANALISIS_COBERTURA_REQUERIMIENTOS.md
+  - Enunciado de la Práctica: Enunciado_formateado.md
+  - Enunciado Original: enunciado.md
+
+markdown_extensions:
+  - admonition
+  - codehilite
+  - tables
+  - toc:
+      permalink: true
